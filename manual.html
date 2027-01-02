@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){var t;try{t=localStorage.getItem('thermo.theme')}catch(e){}var m=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):{matches:false};function a(){var d=t==='dark'||(t!=='light'&&m.matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')}a();try{m.addEventListener('change',function(){if(t!=='dark'&&t!=='light')a()})}catch(e){}window.thermoTheme={get:function(){return t==='dark'||t==='light'?t:'auto'},set:function(v){t=v;try{if(v==='dark'||v==='light')localStorage.setItem('thermo.theme',v);else localStorage.removeItem('thermo.theme')}catch(e){}a()}}})();</script>
+<script>/*app*/try{if(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))document.documentElement.classList.add('app')}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Home Sentinel · User manual</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.png?v=5" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--bg:#f3f4f1;--surface:#fff;--surface-2:#f0f1ee;--ink:#1d2a33;--ink-2:#3d4a53;--muted:#66717a;--line:#e6e7e3;--ocean:#2a7d87;--peach:#d9894f;
+--good:#2e8b57;--warn:#b8780f;--bad:#b3261e;--bar:linear-gradient(100deg,#1d2a33 0%,#24414b 55%,#2a5f68 100%);--page-w:900px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d2a33;--surface:#161f25;--surface-2:#1f2a32;--ink:#e7ebee;--ink-2:#c5ccd1;--muted:#9aa7b0;--line:#27333b;--ocean:#5fb6bf;--peach:#e39a63;--good:#6fd39a;--warn:#f0b35a;--bad:#ff8a80}
+/* Titillium Web (SIL Open Font License 1.1, see fonts/OFL.txt). The files are part of the app: nothing is loaded from another site, and they work offline. */
+@font-face{font-family:"Titillium Web";font-weight:300;font-style:normal;font-display:swap;src:url(fonts/titillium-web-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Titillium Web";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/titillium-web-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Titillium Web";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/titillium-web-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Titillium Web";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/titillium-web-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}
+html{background:#1d2a33}
+html.app{background:#2a5f68}
+@media (display-mode:standalone){html{background:#2a5f68}}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.6 "Titillium Web",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+/* One ground for both looks, as in the app: the banner's colour and fade run behind the whole page (one fixed layer, so
+   it stays put while the page scrolls). Light or dark changes the tiles only; what sits on the ground is always light. */
+/* the same ground as the app: see the note in index.html */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(42,95,104,0) 62%,#2a5f68 100%),var(--bar);pointer-events:none}
+.band{color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.band-in{position:relative;max-width:var(--page-w);margin:0 auto;padding:24px clamp(12px,3vw,28px)}
+.tile{position:absolute;left:clamp(12px,3vw,28px);top:24px;width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
+.eyebrow{color:rgba(255,255,255,.7);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+h1{margin:2px 0 4px;font-size:clamp(26px,4.2vw,34px);line-height:1.1;font-weight:600}h1 span{font-weight:300}
+.lede{margin:0;color:rgba(255,255,255,.85)}
+@media (max-width:760px){.band-in{padding-top:18px;padding-bottom:18px}}
+.idx{background:var(--bar) fixed;border-bottom:1px solid rgba(255,255,255,.16);position:sticky;top:0;z-index:2}
+.idx-in{max-width:var(--page-w);margin:0 auto;padding:0 clamp(12px,3vw,28px);display:flex;overflow-x:auto;white-space:nowrap}
+.idx a{color:rgba(255,255,255,.86);text-decoration:none;font-weight:500;padding:11px 12px 8px;border-bottom:3px solid transparent;flex:none}
+.idx a:first-child{margin-left:-12px}.idx a:hover{color:#fff;border-bottom-color:var(--peach)}
+main{max-width:var(--page-w);margin:0 auto;padding:20px clamp(12px,3vw,28px) 40px}
+section{background:var(--surface);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.07);padding:18px 20px;margin-bottom:16px;scroll-margin-top:60px}
+h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:16px 0 4px}
+p{margin:0 0 10px;color:var(--ink-2)}ul,ol{margin:0 0 10px;padding-left:22px;color:var(--ink-2)}li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 10px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface-2);color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:0}
+.good{background:var(--good)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+.tag{font-size:13px;color:var(--muted)}
+code{background:var(--surface-2);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+a{color:var(--ocean)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:12px;white-space:nowrap}
+.chip.good{background:#e4f2e9;color:#1f6b45}.chip.worn{background:#fbefd9;color:#8a5a00}.chip.bad{background:#fbe4e2;color:#b3261e}.chip.info{background:var(--surface-2);color:var(--muted)}
+:root[data-theme=dark] .chip.good{background:rgba(111,211,154,.14);color:#6fd39a}
+:root[data-theme=dark] .chip.worn{background:rgba(255,214,102,.13);color:#ffd666}
+:root[data-theme=dark] .chip.bad{background:rgba(255,138,128,.14);color:#ff8a80}
+.note{color:var(--muted);font-size:14px}
+.tw{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="band-in">
+  <h1>Home Sentinel <span>user manual</span></h1>
+  <p class="lede">Written for app version 8.2.0 · 2 January 2027 · <a href="./?v=8.2.0" style="color:#fff">Back to the app</a></p>
+</div></header>
+<nav class="idx"><div class="idx-in">
+  <a href="#open">Opening</a><a href="#service">The service</a><a href="#fresh">How fresh</a><a href="#now">Now</a><a href="#houses">Two houses</a><a href="#weather">Weather</a><a href="#boiler">Boiler</a><a href="#heatpump">Heat pump</a><a href="#windows">Windows</a><a href="#energy">Energy</a><a href="#fences">Fences</a><a href="#sure">Confirmed?</a><a href="#boost">Boost</a><a href="#away">Away</a><a href="#calc">Calculated return</a><a href="#notify">Notifications</a><a href="#log">Log</a><a href="#limits">Limits</a><a href="#privacy">Privacy</a><a href="#trouble">Problems</a><a href="#versions">Versions</a>
+</div></nav>
+<main>
+
+<section id="open">
+<h2>What it is and how to open it</h2>
+<p>Home Sentinel shows the three BTicino Smarther thermostats of the house (Livingroom, Master Bedroom, Bathroom) and lets you set them: each room by itself, or Livingroom and Master Bedroom together for Away. Beside them it has the mountain house's thermostat, the weather station, the boiler and the roof windows, each on a page of its own. It talks to the thermostats through Legrand, the company behind BTicino; BTicino's own Thermostat app keeps working beside it, and what you set in one shows in the other.</p>
+<p class="note">Until version 4.1.0 the app was called Thermostat Sentinel. Its address, its passphrase and what it keeps on a device are the same. With 4.2.0 came a new icon too, a house with the thermometer in it. On a Home Screen the name and the icon change only when the app is removed from the Home Screen and added again (then the passphrase once more); a bookmark keeps its old picture until it is made anew.</p>
+<p>Since version 3.0.0 it also holds the <b>mountain house</b>, with its one Vimar thermostat, on a page of its own: see <a href="#houses">Two houses</a>. What follows is about <b>Home</b> unless it says otherwise.</p>
+<p>The app is a web page: <a href="https://4cgzzrsjs9-lang.github.io/thermostat-dash/">4cgzzrsjs9-lang.github.io/thermostat-dash</a>. It works in the browser of a phone, a tablet or a computer; the address and what it does are the same on all of them.</p>
+<h3>Put it on your phone's home screen</h3>
+<p>iPhone: open the address in Safari, tap Share, then Add to Home Screen. Android: in Chrome, the menu, then Add to Home screen. It then opens like an app, without the browser's bars.</p>
+<p class="note">On the iPhone the Home Screen app keeps its own storage, apart from Safari: the passphrase is entered once in each.</p>
+<h3>The top bar</h3>
+<p>Everything is reached from the row of round buttons at the top. On the left: ◐ for dark or light, and the <b>gear</b>, which opens the log and the settings. In the middle: how old the readings are, or what the app is doing. On the right: <a href="#away">Away</a> and ↻ to read the thermostats now.</p>
+<p id="swipe"><b>Swipe from page to page</b> (since 6.3.0). Slide a finger to the left for the next page of the bar at the bottom, to the right for the one before. The page follows the finger; let go early and it comes back. At the first and the last page it only gives a little. A chart keeps its finger for reading the values: there a slow slide shows them, and only a quick flick across the chart turns the page. Start a little away from the edge of the screen: at the very edge the gesture is the iPhone's own. It does the same as a tap in the bar, so a choice you have not sent is dropped. Nothing turns while a box is open, while a change is being sent, or on the Log and settings page.</p>
+<p><b>Pull down to read.</b> In the Home Screen app you can also pull the page down from its top and let go: it does what ↻ does, for the house that is shown. While you pull, the middle of the top bar says "Pull to read" and, once you have pulled far enough, "Release to read"; ↻ turns with your finger. Let go earlier and nothing happens. It works only at the top of the page and not while a box is open. In Safari or another browser the same gesture is the browser's own: it loads the page again.</p>
+<p>The rooms page holds one tile for each room and, at the bottom centre, the small bar that chooses what is shown: <a href="#houses">Home or Mountain</a>, since version 3.4.0 <a href="#weather">Weather</a>, since 4.0.0 <a href="#boiler">Boiler</a>, since 4.3.0 <a href="#windows">Windows</a>, since 5.0.0 <a href="#energy">Energy</a>, since 6.0.0 <a href="#fences">Fences</a> and since 7.0.0 <a href="#heatpump">Heat pump</a>. <b>Each page has a sign</b> in the bar (since 6.0.0), and the page that is open has its word beside it: a house, a mountain, sun and cloud, a flame for the boiler, a fan for the heat pump, a roof window, a flash for the energy, a fence. With a mouse, a pointer on a sign says its word. <b>A page holds what it shows and no standing text</b>: what needs saying is said <a href="#says">under the top bar</a> while it needs saying, and notes that are always true stand behind the gear. The gear leads to the second page: the <a href="#calc">calculated return</a> from an away, the <a href="#log">log</a> of changes, a few lines of notes and, under them, the date of the data, the version history, this manual and Lock this device. There the gear is an arrow: tap it to go back to the rooms.</p>
+<h3 id="says">What needs a look</h3>
+<p>When all is well, nothing stands between the top bar and the first tile. When something needs a look, a <b>faded bar</b> stands there in the middle (since 7.0.0; a plain line before): on the left, a little lighter, what it is about, and beside it what is the matter. One bar for each thing, for example "Offline · showing the readings saved on this device". An amber dot means have a look, a red one that something is wrong. <b>When the name is a room's or a fence's, a tap on the bar opens its tile</b> and goes there. The bar goes by itself when the matter is over.</p>
+<h3>Dark or light</h3>
+<p>The ◐ button at the top left switches between Automatic (follows the device), Dark and Light. The choice is kept on the device. The background is the same in both; light or dark changes the tiles only.</p>
+<h3>Unlock</h3>
+<p>The page itself holds no readings. They come from the app's own <a href="#service">service</a>, sealed with a key made from your passphrase; only a device that has the passphrase can ask for them, or send a change. Enter the passphrase once; with "Remember on this device" ticked, the device keeps the key (not the passphrase) and opens the app without asking again. "Lock this device", on the page behind the gear, removes the key and the readings kept on the device.</p>
+</section>
+
+<section id="service">
+<h2>The service behind the app</h2>
+<p>Since version 2.0.0 the thermostats are read and set by a small service of the app's own, running at Cloudflare (a "Worker"). It is the only thing that talks to Legrand with your sign-in. The app asks it; it asks Legrand; Legrand reaches the thermostat.</p>
+<ul>
+<li><b>The passphrase is all a device needs.</b> The app makes a key from it, and the service holds the same key (never the passphrase). Everything that passes between the two is sealed with that key: the service takes nothing that was not sealed with it, and only your device can read the answer.</li>
+<li><b>No GitHub token any more.</b> Until 1.5.1 each device needed one, to start jobs on GitHub. A device that had one forgets it by itself. You can delete that token on github.com: your picture › Settings › Developer settings › Personal access tokens › Fine-grained tokens.</li>
+<li><b>It works by itself too.</b> The service takes one reading a day, makes sure of a change after you sent it even if you close the app, and brings the house back from an <a href="#away">away</a> at its time. Since 6.5.0 it also looks once an hour whether something is wrong, if you want to be <a href="#notify">told</a>.</li>
+</ul>
+<p class="note">GitHub still holds the app's code and serves the page; it no longer has any part in reading or setting a thermostat.</p>
+</section>
+
+<section id="fresh">
+<h2>How fresh the numbers are</h2>
+<ul>
+<li><b>When you open the app</b> it shows at once what the service last read. If that is more than 15 minutes old, it reads the thermostats: the top bar shows "Reading…" for a few seconds (Legrand takes about two seconds to answer).</li>
+<li><b>↻</b> at the top right reads them whenever you want; so does pulling the page down from its top in the Home Screen app.</li>
+<li><b>Once a day</b>, early in the morning, the service takes a reading by itself, so the sign-in to Legrand stays alive and one reading a day is kept.</li>
+<li><b>After a change you send</b>, the room is read again as part of making sure of it.</li>
+<li><b>The weather station</b> has its own time: see <a href="#weather">Weather</a>. So have the <a href="#boiler">boiler</a>, the <a href="#heatpump">heat pump</a>, the <a href="#energy">energy meter</a> and the <a href="#fences">fences</a>.</li>
+</ul>
+<p>The middle of the top bar says how old what you see is ("just now", "5 min ago"). It is about the house that is on the page: each house is read by itself, and has its own time. At Home it holds for all three rooms, which are read together. Only when one room could not be read with the others does its own line add how old its reading is ("read 3 h ago").</p>
+<p>A reading is what the thermostat last told Legrand. A thermostat reports when something changes (the temperature it measures, what it is doing), not by the clock: a few minutes apart in the evening, and more than an hour and a half apart in a quiet night (seen 29 December 2026). So a temperature can be older than the moment it was read. If a thermostat has not reported for more than twelve hours (WiFi or power), the top of the page says so and the room's name gets an amber dot: what is shown for it is old, and a change may not reach it. Twelve hours is a cautious guess; whether a change has arrived is checked at once and separately (see <a href="#sure">Confirmed?</a>).</p>
+<h3 id="offline">Without a connection</h3>
+<p>The app keeps a copy of itself and of the last readings on the device, the readings sealed with your key. Without a connection it opens with that copy and says "Offline" at the top. Nothing can be read or sent until the connection is back; the app then catches up by itself.</p>
+</section>
+
+<section id="now">
+<h2>Now: the three rooms on one page</h2>
+<p>Every room has its own tile, one under the other, with a <b>dial</b> in it (since 8.0.0). <b>Shut</b>, a tile shows the room's name and the dial. <b>Tap the tile</b> (its name or the dial) and it opens: − and + beside the dial, what the thermostat is doing, the humidity, and Program, Manual, Off. Tap again and it shuts. Several tiles can be open at once, and the app remembers on each device which ones are. On a tablet or a computer every tile is always open, and on a wide screen they stand side by side.</p>
+<p>A shut tile says nothing more while the room is on its program. When the room is doing something else, a line under the dial says so: "Manual until 22:15", "Boost until 21:40", "Off", or "Away until Tue 5 Jan 22:00" while <a href="#away">Away</a> holds the room. The small round button at the right of the name is <a href="#boost">Boost</a> for that room.</p>
+<ul>
+<li><b>The large figure</b> is what the room measures now. <b>The coloured arc</b> shows the same: the dial goes from 5 to 30 °C. Its colours are those of the page's background and say nothing about good or bad.</li>
+<li><b>The round handle on the arc</b>, and "Set" under the large figure, are the temperature the room is set to. An arc that ends before the handle is a room that is still colder than it should be. Both turn blue-green while they show a temperature you have chosen but not sent yet. The handle only shows; you choose with − and + in the opened tile.</li>
+<li><b>The flame</b> in the dial says whether the thermostat is calling for heat at this moment: filled, in the app's teal, with a small empty flame at its base, when it is; an empty outline when it is not. (Until 7.3.1 the word "heating" or "standby" stood beside it; a pointer on the flame still says it.) An empty flame does not mean that the heating is off: the room has what it needs and asks for nothing at the moment. It is the room thermostat's own call, not the state of the boiler or the heat pump, which the app does not see.</li>
+<li><b>The line under the dial</b>, in the open tile, says what the thermostat is doing, and after it the room's humidity: "Program “Normal”", "Manual until 22:15", "Manual, until it is changed", "Boost until 21:40", "Off". While <a href="#away">Away</a> holds the room it says "Away until Tue 5 Jan 22:00" (or "Away, until it is changed"), although Manual is the setting that is marked: Away is the room on Manual at the away temperature.</li>
+<li><b>Program, Manual, Off</b> are the room's settings. Boost has its own small button in each tile (see <a href="#boost">Boost</a>).</li>
+</ul>
+<p>"Normal" is the app's name for the weekly program each thermostat runs: "My program" in the Livingroom and the Master Bedroom, and the Bathroom's own program, which holds 7 °C. The names are the app's; in BTicino's app the programs keep the names they have there. Every thermostat also has a built-in program numbered 0. Where a room has a program of yours, the app does not offer program 0; the Bathroom has only that one, so there it is its Normal.</p>
+<h3>Changing something</h3>
+<p>Choose what you want; nothing is sent until you press <b>Send</b>. A line above the button says in words what will be sent, for example "Livingroom: 21.0° until 23:00". <b>Cancel</b> drops the choice. So does shutting the tile, and so does starting a choice in another tile: there is one thing to send at a time.</p>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>What it does</th><th>What you choose</th></tr>
+<tr><td>− and +</td><td>Half a degree a tap; held down, it keeps going. Changing the temperature means Manual.</td><td>The temperature, 7 to 30 °C</td></tr>
+<tr><td>Program</td><td>Back to the weekly program kept in the thermostat. The app does not show or change what is in a program; that stays in BTicino's app.</td><td>Which program, when the room has more than one of your own</td></tr>
+<tr><td>Manual</td><td>Holds the temperature shown after "Set".</td><td>How long: No end, 1 h, 3 h, or Until… a day and time. When the time is up the thermostat goes back to its program by itself.</td></tr>
+<tr><td>Off</td><td>The thermostat stops calling for heat until you choose something else.</td><td>Nothing</td></tr>
+</table></div>
+<p>Times are on the house's clock (Italy), also when your phone is in another time zone. "1 h" and "3 h" are rounded up to the next five minutes.</p>
+<h3>After Send</h3>
+<p>The button and the top bar show a spinning wheel and the seconds. First the service passes the change to Legrand ("Sending…", two or three seconds; "Sent to …" then shows), then it looks at the thermostat and the app waits for what it finds ("Reading…", usually a few seconds, up to half a minute when a second try is needed). You do not have to keep the app open after "Sent to …": the service finishes the work, and the outcome is in Log.</p>
+</section>
+
+<section id="houses">
+<h2>Two houses: Home and Mountain</h2>
+<p>At the bottom centre of the rooms page is a small bar with two names. <b>Home</b> shows the three BTicino rooms; <b>Mountain</b> shows the mountain house, which has one thermostat of another make: a Vimar 02913 (the LTE one). The app calls it <b>Livingroom</b>, as you asked; in Vimar's View app it is "Casa montagna PT". Tap a name to change house. The app remembers on each device which house was on the page. The bar is on the rooms page only, not behind the gear.</p>
+<p>The two houses are kept apart on purpose. Each has its own page, its own reading and its own time of reading in the top bar. <b>Home's Away, Back home, Boost, Program and Off</b> never touch the mountain house, which has <a href="#mountain-away">an Away of its own</a>.</p>
+<h3>The Mountain page</h3>
+<p>One tile, which works like the tiles at Home. <b>Shut</b>, it shows the name and the dial, in the size of the tiles at Home. <b>Tap the tile</b> and it opens; tap again and it shuts. The app remembers which. On a tablet or a computer it is always open.</p>
+<ul>
+<li><b>The large figure</b>: what the thermostat measures now. <b>The flame</b>: whether it is calling for heat. It measures no humidity.</li>
+<li><b>The handle on the arc, and "Set"</b>: the temperature it is set to, chosen with − and + in the opened tile. Half a degree a tap, 7 to 30 °C; nothing is sent until you press <b>Send</b>. The line above the button says what will be sent, for example "Livingroom: 20.5°".</li>
+<li><b>The line under it</b>: "Manual, until it is changed" in normal use.</li>
+</ul>
+<p><b>The app sets the temperature and nothing else, and only while the thermostat is on Manual.</b> That is what was tried on the real thermostat (29 December 2026: 19.5 to 19.0 and back). If the thermostat is in another mode (Vimar calls them Auto, Timed manual, Reduction, Absence, Protection, Off), the tile says which one, "set in Vimar's own app", and − and + are off: put it back on Manual in the View app first. Changing the mode from here, an end time, and a program have not been tried on the real thermostat and are not offered.</p>
+<h3 id="mountain-heating">How long the heating was on</h3>
+<p>Since 6.1.0 the open tile ends with a chart: how long the thermostat called for heat, as Vimar's own View app shows it. <b>24 h</b> has a bar for each hour, in minutes; <b>7 d</b> and <b>30 d</b> a bar for each day; <b>Year</b> a bar for each month. The words at the right are all of it together, and a finger on a bar says its hours and minutes. The bar of the hour, the day or the month that is running is paler.</p>
+<p class="note">Vimar's cloud keeps this and counts it in minutes: the hours of the last week and the days of the last year. The service asks for it when the tile is open, at most once an hour; it sends the thermostat nothing. The three thermostats at Home have no such chart: no past of theirs was found in what Legrand gives.</p>
+<h3 id="mountain-away">Away in the mountain house</h3>
+<p>On the Mountain page the Away button in the top bar (the same house with an arrow) is the mountain house's own. Tap it and a box says what will be sent; nothing goes out until you press <b>Send</b>, as with Away at Home. It sets the thermostat to <b>6.0 °C</b>, the temperature of its frost protection, on Manual and with no end. It stays there until you set another temperature.</p>
+<ul>
+<li>While the thermostat is held at 6.0 °C the button is lit, and the tile says "Away: 6.0°, until it is changed", also when it is shut.</li>
+<li><b>To come back</b>: tap the lit button. The box says that the away is on and offers <b>"Back to 19.5°"</b>, with the temperature the thermostat had just before the away. Press it and that temperature is sent. It is sent only while the thermostat is still held at 6.0 °C: if somebody changed it meanwhile, nothing is sent and the app says so.</li>
+<li>Or simply set another temperature in the tile with + and Send; that ends the away too. The first + gives 7.0°, the lowest the app otherwise sends.</li>
+<li>If the thermostat was set to 6.0 °C outside this app, the app does not know what it had before: the box then says so and offers no way back, only the tile.</li>
+<li>The thermostat stays on Manual; this is not its own "Protection" mode, which the app does not switch. If the thermostat is not on Manual, the box says so and Send is off.</li>
+<li>There are no settings to choose and no "Home again": this away has one temperature and no end.</li>
+</ul>
+<h3>How it is reached</h3>
+<p>Vimar offers no official way in for this thermostat. The app's <a href="#service">service</a> does what Vimar's own View app does: it signs in to Vimar's cloud with your MyVimar account and asks the thermostat through it. This way in was worked out by the open-source project <a href="https://github.com/ivhazu/ha-vimar-view">ha-vimar-view</a>; Vimar can change it without notice, and the Mountain page would then stop working until the app is adjusted. The View app is not affected by any of this and keeps working beside it.</p>
+<ul>
+<li><b>When it is read</b>: when you turn to its page and the reading is more than 15 minutes old, when you tap ↻ there, after a change, and by the service once a day, or every third hour while a device wants <a href="#notify">notifications</a>. A reading takes a second or two.</li>
+<li><b>"New access" e-mails from Vimar</b>: the service keeps its sign-in alive by itself. Only when it has to sign in afresh with the password can Vimar send you such an e-mail; that should be rare.</li>
+</ul>
+</section>
+
+<section id="weather">
+<h2>Weather: the weather station at home</h2>
+<p>Since version 3.4.0 the bar at the bottom has a third entry, <b>Weather</b>. It shows what the Netatmo weather station at home measures now. The app's <a href="#service">service</a> asks Netatmo for the values; <b>it reads only</b>. Nothing on this page can be set, and the page sends nothing to a thermostat. There is no Away button on it.</p>
+<p class="note">The entry is in the bar once the service has read the station for the first time. Until then the bar shows the houses only, and the tile behind the gear is not there either.</p>
+<h3>Outside: one picture, the first on the page</h3>
+<p>Since 8.0.0 what the outdoor, the wind and the rain module measure stands in one tile, as a picture of a lake with mountains. (Before, each had a tile of its own.) The landscape is always the same; the rest is measured:</p>
+<ul>
+<li><b>The large figure</b> is the temperature at the outdoor module. At the right of the tile's name stand the day's highest and lowest, the station's own figures.</li>
+<li><b>The windsock</b> hangs when it is calm and stretches as the wind grows; from 20 km/h it stands level. It points to where the wind blows, as if you looked north: to the right when the wind comes from the west. "Wind" under the picture says the speed and where it comes from (N, NE, E and so on).</li>
+<li><b>The cloud with drops</b> is there only when it rained in the last hour, with how much in mm. Otherwise an empty drop stands in its place with "0.0 mm". The station does not measure the sky, so the picture shows no sun and no other clouds.</li>
+<li><b>Humidity</b> is the outdoor module's. <b>Pressure</b> is measured by the station's main indoor module.</li>
+</ul>
+<p><b>A tap opens the tile</b> and adds the <a href="#charts">chart</a>, for temperature, humidity, wind or rain, and more figures:</p>
+<ul>
+<li><b>"Feels like"</b> is worked out by the app from the temperature and the wind with the usual wind-chill formula; it differs from the temperature only at 10 °C or less with a wind of 5 km/h or more.</li>
+<li><b>Gusts</b>, the <b>rain of the last 24 hours</b>, and the <b>trend</b>: an arrow that rises, falls, or lies flat, which way the temperature is going as the station itself reports it.</li>
+<li>The batteries of the three modules.</li>
+</ul>
+<h3>Inside: a small tile for each indoor module</h3>
+<ul>
+<li>The rooms stand <b>two by two</b> (since 8.0.0), each with a ring. <b>The figure in the ring</b> is the room's temperature.</li>
+<li><b>The ring</b> is about the air, not the temperature: it fills with the CO₂, from 400 ppm, which is outdoor air, to 2000. The word under it says how the air is: <b>Good</b> under 1000 ppm, <b>Fair</b> from 1000 to 1500 (air the room when you can), <b>Poor</b> above 1500 (air it now). The ring has the colours of the page’s background. The small dot beside the CO₂ figure keeps the colour: <span class="dot good"></span> good, <span class="dot warn"></span> fair, <span class="dot bad"></span> poor. The three bands are the app's own, a common rule of thumb; Netatmo's app has its own words and limits.</li>
+<li><b>A tap opens the tile</b> over the whole width: the <a href="#charts">chart</a>, the room's highest and lowest of the day, the humidity, the noise on the module that measures it, and the battery.</li>
+</ul>
+<h3>The battery, and a module that does not answer</h3>
+<ul>
+<li><b>The battery</b> of a module is among the figures of its opened tile: an outline that fills with what is left. It has no colour, whatever the level. <b>On a shut tile it shows only when it is low</b>, under 20 %. The main module runs on mains power and shows a plug.</li>
+<li><b>A module that has stopped reporting keeps its tile, in the same size</b>: a dash in its ring and "No answer" where the CO₂ stands; outside, a dash in place of the value and a grey windsock. Since when it has not answered shows where a pointer rests on the tile, on a computer. The usual reason is an empty battery; too far from the station gives the same picture, and the app cannot tell the two apart. (The level Netatmo last had for such a module is old, so it is not shown.)</li>
+<li>A station without a wind or a rain module has neither in the picture.</li>
+</ul>
+<h3 id="charts">The chart: what was measured</h3>
+<p>Since 6.1.0 <b>a tap on a tile opens it</b> and shows the past of that module as a chart; another tap shuts it. The app remembers which tiles are open. On a tablet or a computer they are always open.</p>
+<ul>
+<li><b>Two small bars choose</b> what the chart shows and for how long. A room has <b>Temp, CO₂ and Hum.</b> (humidity), outside has <b>Temp, Hum., Wind and Rain</b>. The time is <b>24 h, 7 d</b> or <b>Year</b>. Each tile remembers its own choice.</li>
+<li><b>24 hours and 7 days</b> are hour by hour, as Netatmo keeps them; the last hour is the one that is running. The words at the right say the lowest and the highest in that time.</li>
+<li><b>Year</b> is day by day: one line for the lowest of each day (teal) and one for the highest (orange).</li>
+<li><b>Rain</b> has bars, because it adds up: an hour, a day or a month each, with all of it at the right. The bar that is not over yet is paler. <b>Wind</b> has a line for the wind and one for the gusts.</li>
+<li><b>Put a finger on the chart</b>, or slide along it: a small box says the hour, the day or the month and its value. With a mouse, point at it.</li>
+<li>Where nothing was recorded the line has a gap, and "Nothing was recorded in this time." stands there when it was all of it. A module that does not answer now still shows the past it has.</li>
+</ul>
+<p class="note">The past is kept by Netatmo, not by this app. It is asked for when a tile is open, the hours at most every ten minutes and the year every six hours. A sealed copy stays on the device, so the charts are there without a connection too.</p>
+<h3>How fresh</h3>
+<p>The station sends its values to Netatmo about every ten minutes, so a value can be that old when it is read. The app reads the station when you open the Weather page and what it has is more than ten minutes old, when you tap ↻ or pull the page down there, and it keeps up by itself while the page stays open. The middle of the top bar says how long ago the station was read. Without a connection the page shows the values kept on the device, sealed like the rooms'.</p>
+<h3>The sky and the days to come</h3>
+<p>A weather station measures; it does not forecast. A sign for the sky beside the outside temperature and a strip with the next seven days (low and high) above the tiles are built into the app, but they need a forecast service (Open-Meteo), and asking it means sending it the position of the house, rounded to about a kilometre. <b>That is switched off until you say yes</b>; until then the page shows neither. The signs are the app's own drawings.</p>
+<p class="note">How the station is reached: with Netatmo's own official way in for owners: an application registered in your Netatmo account. The service only ever asks it for readings; it has nothing that changes anything at the station. The sign-in is kept by the service and renewed there; see <a href="#privacy">Privacy</a>.</p>
+</section>
+
+<section id="boiler">
+<h2>Boiler: the hot water and the holiday program</h2>
+<p>Since version 4.0.0 the bar at the bottom has a fourth entry, <b>Boiler</b>: the gas boiler at home, reached through Viessmann's own service (the one behind the ViCare app). The page is one tile, which folds as a room's tile does. Two things can be changed, each only with <b>Send</b>: the temperature the hot water is set to, in the tile, and the holiday program, from the Away button in the top bar (since 4.1.0).</p>
+<p class="note">The entry is in the bar once the service has read the boiler for the first time.</p>
+<h3>The tile</h3>
+<ul>
+<li><b>Shut</b>, the tile is a drawing (since 8.0.0), with a line for a holiday program if one is set. <b>A tap on the tile</b> opens "Set to" with − and +. Tap again to shut it; a temperature that was chosen and not sent is dropped then. Open or shut is remembered on the device. On a wide screen the tile is always open.</li>
+<li><b>The tank</b> in the middle is the hot water. The figure in it is what the tank reads now, and it is <b>filled to that temperature</b>: empty at 10 °C, full at 60. It is always full of water; the picture shows how warm it is, not how much there is. <b>The dashed line</b> is the temperature it is set to.</li>
+<li><b>The boiler</b> is at the left. Its flame, its ring and the pipe to the tank are coloured while the burner is on, with its power in percent; grey while it is off. Here "burner" is the right word: it is the boiler's own. (The flame in a room's dial is the thermostat's call for heat; a room thermostat does not see the boiler.)</li>
+<li><b>Set to</b> is the temperature the hot water is set to, in whole degrees, from 10 to 60. − and + choose; the figure turns to the accent colour and <b>Cancel</b> and <b>Send</b> appear. Nothing is sent before Send.</li>
+<li><b>A tank well under its set temperature, with the burner off, is normal on this boiler.</b> It reheats the tank only when it has fallen about 8 to 10 degrees under the set temperature, not the 2.5 degrees of the factory setting (an installer's setting, which Viessmann's service does not show). With 45° set, a tank at 38° and the burner off is as it should be. Seen on 30 Dec 2026: the tank stood 7 degrees under and nothing happened; with the hot water raised to 50° the burner started at once.</li>
+<li><b>The figure in the small house</b> is the temperature of the heating water in the boiler. The pipe to the floor is always grey: the boiler does not tell whether its heat goes there. <b>Outside</b>, over the boiler, is the temperature outside, as the boiler's outdoor sensor reads it. It is another sensor than the weather station's, so the two may differ a little.</li>
+</ul>
+<h3>The holiday program</h3>
+<ul>
+<li><b>What it does.</b> While it runs the boiler makes no hot water (the tank is only kept from freezing). It ends by itself.</li>
+<li><b>The Away button in the top bar</b> (the house with the arrow) is the holiday program's on this page, as it is the away's on a house's page. It is <b>lit while a program is set</b>, scheduled or running.</li>
+<li><b>Not lit: a tap sets one.</b> A box asks for one thing: the day you are home again. The program is set from today and that day is its last. Nothing goes out before Send.</li>
+<li><b>Lit: a tap cancels it.</b> A box says what is set; "Cancel the program" removes it, and the boiler makes hot water again at its usual times. To change the day: cancel, then set again (or send an away at Home with the boiler's tick, which sets the new day over the old one).</li>
+<li><b>The line in the tile</b>, also when it is shut, is in the words of a room's tile: <b>"Away until Wed 6 Jan"</b> while the program runs; nothing while no program is set. While a program is set and has not started yet, the line adds when it starts: "Away until Wed 6 Jan · starts tonight" for one set today (until then the boiler makes hot water as usual), or "· not started yet" in the first minutes after midnight. Whether it runs is what Viessmann's service says, the same as ViCare shows.</li>
+<li><b>Which days count.</b> By the manual of this boiler's controller the program starts at midnight after the day it is set, and ends at midnight when its last day begins: so there is hot water on the day you leave and again on the day you are back. <b>Seen on 30 Dec 2026:</b> a program set from 29 Dec was still shown as scheduled eight minutes after midnight, by the app and by ViCare alike, and as running at 00:31. So it starts on the day after its first day, a little after midnight as Viessmann's service shows it (whether that delay is the service or the boiler's clock is not known). <b>A program you set today therefore starts tonight</b>: today the boiler still makes hot water, and the tile says "starts tonight" until then. The program needs a last day after today, so it cannot be set for a single day, and there is no "until I change it".</li>
+<li><b>Together with Away.</b> The Away box of the first house can set and cancel it for you: see <a href="#away">Away</a>.</li>
+</ul>
+<h3>Shown, not yet "confirmed"</h3>
+<p>After a change the service reads the boiler again, up to three times within ten seconds, and the app says how it ended: "Boiler: hot water 46°. Viessmann shows it.", or "Not confirmed: Viessmann took the change, but does not show it yet", or that it was not done and why. In the <a href="#log">log</a> a change that Viessmann shows has a <b>ring</b>, not the green dot of a confirmed one. The reason: with this boiler's older gateway Viessmann's service may show a value before the boiler itself has it, and nobody has yet stood at the boiler while the app changed something. Once you have seen the boiler's own display, or ViCare, follow a change made here, tell Claude: the wording can then become "confirmed".</p>
+<h3>How fresh</h3>
+<p>The boiler is read when you open its page and what the app has is more than ten minutes old, when you tap ↻ or pull the page down there, and before and after every change. The middle of the top bar says how long ago. Without a connection the page shows the values kept on the device, sealed like the rooms'.</p>
+<h3>What the app does not touch</h3>
+<p>Viessmann's service would also let the heating curve, the heating circuit's mode and the time programs be changed. The app has no way to any of them, on purpose: the service behind the app knows three commands for the boiler (the hot water temperature, the holiday program set, the holiday program cancelled) and refuses every other.</p>
+</section>
+
+<section id="heatpump">
+<h2>Heat pump: what it does, and how long it runs</h2>
+<p>Since version 7.0.0 the app has a page for the heat pump, a Panasonic air-to-water unit. A small board on the pump's service plug (a HeishaMon) leaves the pump's values at a message service on the internet, a broker; the app's <a href="#service">service</a> fetches them from there. Nothing at home is opened to the internet for it.</p>
+<p class="note"><b>Not connected yet.</b> The page was built before the board was there, from the board's documentation and with made-up values. <b>It has not been tried on the real pump.</b></p>
+<h3 id="example">Until then: an example</h3>
+<p>Since 7.1.0 the page is in the bar already, so that you can try it in the app. <b>Every value on it is made up</b>, and a bar at the top says "Example" as long as that is so. Nothing is asked of any service for it. <b>↻</b> (or a pull) shows the next of nine states: heating, gas cheaper, worth switching back, cooling, standby, defrosting, the electric heater on, a fault, and the pump not connected. Quiet can be tried too: Send changes the example and nothing else. <b>Hide the page</b> is among the notes behind the gear, and so is the way to show it again.</p>
+<p>Once the service has found the first values of the real pump, they take the place of the example by themselves, and the example does not come back. Where the page was hidden, its entry then appears in the bar. The service is not looking for them yet: that is switched on when the board is fitted. What follows describes the page with the real pump.</p>
+<h3>The drawing: where the energy goes</h3>
+<ul>
+<li><b>The title</b> says what the pump is doing: Heating, Cooling, Defrosting, Standby or Off. While the compressor turns, the fan and the pipes are in colour; otherwise they are pale.</li>
+<li><b>On the left, electricity</b>: what the pump takes now, in kW. <b>In the house, heat</b> (with a flame) <b>or cold</b> (with a snowflake): what it gives to the water, or takes out of it, in kW. The pump tells both in steps of 200 W.</li>
+<li><b>The upper pipe</b> is the water on its way to the house, <b>the lower one</b> the water coming back, each with its temperature. The warmer of the two is the lighter one, so when the pump cools the colours are turned round. While it defrosts, the house gives the warmth for it and the water comes back warmer than it goes.</li>
+<li>Over the unit: the air outside, as the pump measures it. Under it: how fast the compressor turns (Hz; 0 when it rests). Under the house: the water temperature the pump is aiming for.</li>
+<li><b>COP</b> is heat divided by electricity: 3.5 means three and a half times as much heat as electricity. When the pump cools, the same figure is called <b>EER</b>. It is an estimate (≈), because of those steps, and is shown only while the pump heats or cools and takes at least 0.6 kW.</li>
+<li><b>Electric heater</b>: the heater built into the unit, which helps in hard frost or while defrosting. Its heat costs a full kWh of electricity for each kWh, so while it is on a bar under the top bar says so; not while the pump defrosts, when the heater belongs to it.</li>
+<li><b>Flow</b>: how much water goes round, in litres a minute.</li>
+</ul>
+<h3 id="gas">Gas or electricity: when to switch</h3>
+<p>You switch the house between the heat pump and the gas boiler by hand; the app says when (since 7.3.0). It switches nothing.</p>
+<ul>
+<li><b>"Gas is cheaper · COP 1.9 in 24 hours, limit 2.4"</b>, with an amber dot under the top bar: the heat of the last 24 hours cost more with the pump than it would have with gas. It stays until the COP is a tenth over the limit. The same can come as a <a href="#notify">notification</a>.</li>
+<li><b>Why 24 hours.</b> While the pump defrosts, or starts, its COP is low for some minutes, and that means nothing. So all the heat of the last 24 hours is divided by all the electricity, defrosting included. At least half of that time must be known, and the pump must have taken at least 2 kWh; before that nothing is said.</li>
+<li><b>The limit</b> is worked out, not fixed: what a kWh of electricity costs, divided by what a kWh of heat from gas costs. In each price is everything that grows with consumption: the contract's price, network, system charges, duties and VAT. Fixed fees are left out, since they are paid either way. A cubic metre of gas is counted as 10.5 kWh of heat in the floor. Then the limit is put up by 15 %, because <b>the pump's own COP reads 10 to 15 % too high</b>: it leaves out circulation pumps and standby, and perhaps the electric heater. With the prices of early 2027 that makes 2.1 by the prices, and 2.4 for the figure on this page or on the pump's remote control.</li>
+<li><b>"Low for 6° outside · look at the pump first"</b>: in mild weather such a low COP is not the weather's doing. The heater may be stuck on, the water set too hot, or the pump needs a service. In hard frost (about −7°) the pump comes close to the limit by itself.</li>
+<li><b>The prices</b> are kept in the service, not in this public manual or in the page. They are not fetched from anywhere: after a new contract, or when the charges on the bills change, they have to be put in again. When a contract's time is over, a line behind the gear says so.</li>
+<li>Around the limit the two cost about the same, so a day too early or too late costs little. If gas were to heat for most of a winter, the limit would be about 0.2 lower, because gas over 480 cubic metres a year has a higher VAT.</li>
+<li><b>"Worth switching back"</b>: while gas heats, the pump has no COP. So the app remembers how cold it was outside when gas became cheaper, as an average of 24 hours, and says this when that average is 3° higher. That is a rule of thumb, not a measurement: what the pump then does is seen in its COP a day later.</li>
+<li>If the COP is low and the bar "Electric heater is on" stands there too, look at that first: the heater gives one kWh of heat for each kWh of electricity and pulls the real figure down.</li>
+</ul>
+<h3>Quiet</h3>
+<p>One button, with a face that has a finger on its lips. It says what is set at the pump, "Quiet off" or "Quiet 1" to "3", and is lit when it is on. A tap opens a box with Off, 1, 2 and 3: the higher, the less noise, and the less power the pump has. Nothing happens before Send.</p>
+<p class="note"><b>With the real pump nothing can be sent yet</b>: the button is paler, and Send says so. It will be tried once at the pump, with you there, before it is switched on here. The heating curve is not in the app; it stays a matter for the pump's own remote control.</p>
+<h3 id="hp-past">The chart: COP, electricity or hours, by days, weeks or months</h3>
+<ul>
+<li>Two short bars under the chart choose <b>what</b> it shows (COP, kWh, Hours) and <b>how long</b>: the last 7 days, 8 weeks (Monday to Sunday) or 12 months. Both choices are remembered on the device. A finger on a bar shows its time and its figure.</li>
+<li>Today, this week and this month are paler and go up to the last reading. A week or month of which not every day is known is paler too, and a finger on it says how many days there are.</li>
+<li><b>COP</b> (since 7.3.0): the heat of that time divided by its electricity, not an average of single readings. The thin dashed line, "gas" beside the title, is the <a href="#gas">limit</a>: a bar under it was a time in which gas would have cost less. A day or month in which the pump only cooled shows its EER, and a finger on it says so; the line has no meaning for it. Under the chart stand the last 24 hours, by which the warning goes, and the limit.</li>
+<li><b>Electricity</b>, in kWh. The board has no counter of it to offer, although the pump's remote control shows one. So there are two ways. If a small electricity meter with a pulse output (S0) is fitted on the pump's line and wired to the board, the figures are measured. Without it the service adds up the power the pump tells every five minutes: an estimate, marked ≈, that can be compared with the remote control's. Whether the pump counts its electric heater in that power is not known yet.</li>
+<li><b>Hours</b>: how long the compressor ran, with how many times it <b>started</b>. Few long runs are easier on a pump than many short ones. They are the differences of the pump's own counters between two midnights. The counter knows whole hours only, so a day can be an hour off.</li>
+<li>A day without a bar: the board was silent at one of its two midnights, or for too long during the day. Nothing is filled in. The first day counts from the first reading, and its bar says since when. Nothing from before the board was fitted can be shown.</li>
+</ul>
+<h3>When the values are old</h3>
+<p>If the board drops out (WiFi, power), the broker still has its last values. <a href="#says">Under the top bar</a> the page then says that the pump is not connected and when it was last seen; the title is only "Heat pump", and the drawing is pale. The same if the board is there and no longer hears the pump. A <b>fault code</b> of the pump (H or F and two signs) is said there with a red dot; Panasonic's manual explains it.</p>
+<h3>How fresh</h3>
+<p>The values are fetched when you open the page and what the app has is more than five minutes old, and with ↻ or a pull; not more than once a minute. By itself the service fetches them once a day, a minute after midnight, for the hours of the day; and every five minutes the power alone, with the temperature outside, for the COP and the electricity. Without a connection the page shows the values kept on the device, sealed like the rooms'.</p>
+</section>
+
+<section id="windows">
+<h2>Windows: the roof windows at home</h2>
+<p>Since version 4.3.0 the bar at the bottom has a fifth entry, <b>Windows</b>: the roof windows at home. They hang by radio on a small hub in the house (a Becker CentralControl), which is reached through its maker's own service.</p>
+<p class="note"><b>Not live yet.</b> Until the buttons have been tried on the real windows, with somebody at home watching one, they send nothing. The buttons are a little paler, a tap answers "Not sent: the windows wait for the test at home.", and a line among the notes on the <a href="#log">Log and settings</a> page says so. (Until 4.4.1 a grey line on the page itself said it; since 5.0.0 a page holds no standing text.) The reason: only "stop" was ever tried on the real hub, and which command opens and which closes is not proven. A wrong one could leave a window open with nobody home. Until then the service behind the app cannot send anything to a window: there is no code in it that sends a command to the hub. (Since 4.4.0 it holds the sign-in for the hub, with your yes of 30 Dec 2026, and uses it for one thing: reading the list of windows.)</p>
+<h3>The page</h3>
+<ul>
+<li><b>The roof from above</b>, drawn from your own sketch (since 8.1.0), north at the top: the thick line is the ridge, the thin ones are the walls, and each window stands where you drew it. It is a sketch and not to scale. It is kept by the service with the list of windows and reaches the app sealed; the public page does not hold it.</li>
+<li><b>A window that is not in the sketch</b>, such as a new one at the hub, stands under the roof with its name, and can be chosen like the others. Tell Claude where it is and it gets its place.</li>
+<li><b>The three buttons</b> under the roof, <b>Close</b>, <b>Stop</b> and <b>Open</b>, act on what is <b>filled</b> in the drawing, and the line over them names it. The page opens with all windows.</li>
+<li><b>Tap a window</b> and the buttons act on that one; the bar under them widens it to <b>The room</b> or to <b>All</b>. Tap the same window again to go back to all. A tap in the drawing never sends anything.</li>
+<li>"The room" is there for a room that the hub itself knows as a group.</li>
+<li>There is no Away button on this page, and nothing in the middle of the top bar: there is no reading to give a time for.</li>
+</ul>
+<h3>The page cannot say whether a window is open</h3>
+<p>The hub talks to the windows by one-way radio: it sends, and the windows never answer. So neither the hub nor the app ever learns where a window is, and "open to a third" cannot be asked for either. <b>A filled window is one you have chosen</b>, not an open or a shut one. The most the app can ever say of a command is that the hub took it. In the <a href="#log">log</a> such a command has a <b>ring</b>, as a change at the boiler has, and never the green dot of a confirmed one.</p>
+<h3>Once it is live</h3>
+<ul>
+<li><b>Stop</b>, and Open or Close for one window, go at once, with one tap. This is the one place in the app where a tap sends without a Send button: a window that is moving has to be stopped quickly.</li>
+<li><b>Opening or closing several windows</b> (a room, or all) asks once more in a box, which says how many windows it is.</li>
+<li>The windows' own rain sensors close them when it rains, whatever the app last sent.</li>
+</ul>
+<h3>The list, and ↻</h3>
+<ul>
+<li><b>The names are the hub's own.</b> The line over the buttons shows a window's name as the hub has it, after its room. Two of the rooms are the hub's own groups; the others are a grouping made from the windows' names.</li>
+<li><b>↻, or a pull, reads the list at the hub</b> (since 4.4.0). It takes a few seconds: the service signs in to the hub's maker, connects to the hub and waits a moment until it answers. A window that you renamed or added in the maker's own app shows after that one tap. A new window goes into the room whose name its own begins with, otherwise under "Other"; a window the hub no longer has disappears.</li>
+<li><b>Nothing is read by itself.</b> Each reading is a sign-in to your account at the hub's maker, so it happens when you tap ↻ and at no other time: not when the page is opened, not on a timer.</li>
+<li><b>When the list was last read at the hub</b> is said among the notes on the <a href="#log">Log and settings</a> page (until 4.4.1: under the last room).</li>
+<li>If the hub cannot be read (no connection at home, the maker's service down, the sign-in refused) the app says so and keeps the list it had.</li>
+</ul>
+</section>
+
+<section id="energy">
+<h2>Energy: the electricity meter at home</h2>
+<p>Since version 5.0.0 the bar at the bottom has a sixth entry, <b>Energy</b>. It shows what the house's electricity meter reads: a smart-me meter, read through smart-me's own official service with a key that may only read. The app's <a href="#service">service</a> asks; nothing at the meter can be changed from here, and the key could not do it either.</p>
+<h3>Now</h3>
+<ul>
+<li>A drawing (since 8.0.0): the grid at the left, the meter in the middle, the house at the right. <b>In the meter</b> stands the power the house draws at the moment of the reading, in kW. <b>Its ring</b> fills towards the contracted power of the supply, and the words under it say the same: "50 %" is half of it. The ring has the colours of the page's background and no colour for a state.</li>
+<li><b>In the house</b>: what it has taken today, in kWh.</li>
+<li><b>Voltage, current and power factor</b>, as the meter measures them.</li>
+<li><b>Over the supply's power</b> a <a href="#says">bar under the top bar</a> says so, and only while it is so. An Italian meter gives the contracted power plus a tenth without a limit of time. Above that it allows a further stretch for about three hours and then cuts off; well above, it cuts off within two minutes. The distributor's own example is a 3 kW contract: 3.3 kW without a limit, up to 4 kW for three hours. For another contract the app scales that example: the first step (the contract plus a tenth) is the rule, the second is an estimate (≈) that no document states. Both are settings of the service, and can be changed.</li>
+</ul>
+<h3>The day, the last seven days, the month</h3>
+<ul>
+<li><b>Day - Today</b>: a bar for each hour that has begun, the running hour paler, with the kWh at the left; under it the day so far and the whole of yesterday.</li>
+<li id="energy-day"><b>Another day</b> (since 6.2.0): <b>tap a day in "Last 7 days"</b> and the tile above shows that day hour by hour, with its name in the title ("Day - Sun 27 Dec"), its figure and the one of the day before. In the chart of the week that day stays strong and the others turn paler. <b>To go back to today</b>, tap today's bar, or the chosen day again; leaving the page does it too. The first time a day is chosen its hours take some seconds: the service asks the meter's service for up to 23 readings, once, and keeps them.</li>
+<li><b>Last 7 days</b>: a bar for each day with its weekday under it and the kWh at the left, today paler. "A day, on average" is the mean of the six whole days; "The week" is the seven bars together.</li>
+<li><b>This month</b>: the month so far, the month before by its name, and the meter's own reading.</li>
+<li><b>A finger on a bar shows its value</b> (since 5.1.0). Put a finger on a bar, or slide it across the bars: the bar under the finger stays strong, the others turn paler, and a small dark box over the bar says its hour or day and its figure ("07–08 1.31 kWh", "Sat 26 Dec 14.1 kWh"; the running hour reads "14–now", today's bar "Today so far"). The box stays for a moment after the finger lifts. A finger that goes up or down moves the page as before. With a mouse the box shows while the pointer is over the bars. (In 5.0.0 a tap gave a message at the bottom of the screen instead.)</li>
+<li><b>Measured.</b> Every figure but the present is the difference of two readings of the meter's own counter: the one at the start of the hour, day or month and the one at its end (or now). The service asks smart-me for the reading at each of those moments once, and keeps it. A figure it could not get is a dash, and a day without one has no bar. If the counter was ever set back, the days it touches have no figure.</li>
+<li>Hours, days and months are those of the house's clock.</li>
+</ul>
+<h3>How fresh</h3>
+<ul>
+<li><b>The meter is read</b> when you open the page with figures older than five minutes, when you tap ↻ or pull the page down, and every five minutes while the page stays open. The service never reads it by itself, and not more than once a minute.</li>
+<li><b>Requests.</b> The first reading of a day asks smart-me some twenty to thirty times: once for now, and once for each hour, day and month it needs. After that a reading is one request, and one more for each hour that has begun since. How many requests your smart-me licence allows is not known, so they are counted: the notes on the <a href="#log">Log and settings</a> page show the day's count.</li>
+<li><b>A meter that has stopped reporting</b> to smart-me: a bar under the top bar says since when.</li>
+<li>Figures kept from another day carry that day's name where the title otherwise says "Today".</li>
+</ul>
+</section>
+
+<section id="fences">
+<h2>Fences: the electric fences</h2>
+<p>Since version 6.0.0 the bar at the bottom has a seventh entry, <b>Fences</b>: the electric fences that VOSS.farming's Fence Manager looks after. The app's <a href="#service">service</a> signs in to Fence Manager with your account and reads and switches them there. Each energiser and each sensor has a tile, in the form of a room's tile.</p>
+<h3>The tile</h3>
+<ul>
+<li><b>Shut</b>, it is a drawing (since 8.0.0): the energiser and its fence, with the voltage on it in kV. <b>While the fence is on</b>, the flash and the wires are coloured and the energiser's power stands over it ("100 %"). In <b>standby</b> they are grey, and it says so. A sensor is drawn as a small box on a fence, with its battery beside its name.</li>
+<li><b>A tap opens the rest</b>: the chart of the last seven days, the switches, and three figures: the voltage under which Fence Manager gives an alarm, the battery, the signal in five bars.</li>
+<li><b>The chart</b> has two lines: the lowest (teal) and the highest (orange) voltage of each hour, as Fence Manager keeps them, with the alarm's limit as a dashed line and the kV at the left. Put a finger on it, or slide along it: a small box says the hour and its two values. The last hour is the last full one; where nothing was reported the lines have a gap.</li>
+<li><b>A device that does not report</b>, or has not for more than an hour, has a dash instead of a voltage and a grey fence, and says since when: never an old figure.</li>
+</ul>
+<h3>On, standby and the power</h3>
+<ul>
+<li>Choose <b>Standby</b> or <b>On</b>, or <b>50 %</b> or <b>100 %</b>, and press <b>Send</b>. One thing at a time, and nothing goes out before Send: read the line above the button first, for "on" as well as for "standby". <b>The app cannot see who or what is at the fence.</b></li>
+<li><b>"Off" is always standby</b>, as in the Fence Manager app: the energiser stays reachable and gives no pulses. The maker also has a full "off" that cannot be undone from afar. Neither the page nor the service can send it.</li>
+<li>The power can be changed only while the fence is on. At 50 % the voltage hardly changed when it was tried: the energiser's own report says the setting, the voltage does not.</li>
+<li><b>Nothing switches a fence but your own tap on Send</b>: no Away, no rule, no timer.</li>
+</ul>
+<h3>Did it get there?</h3>
+<ul>
+<li>After Send the service waits for the energiser's own next reports, up to about half a minute. <b>"Confirmed: the energiser reports it."</b> means that a report made after the change shows it. Otherwise the app says "Not confirmed", and if a later reading shows the change after all, the log gets a line for it.</li>
+<li>An energiser can repeat its old report once or twice after the new one. For a minute and a half after a confirmed change the app does not believe such a report; if the old value stays, the log says "It did not stay".</li>
+<li><b>After "On" the voltage takes a few minutes to come back.</b> The tile says "voltage coming back", and a low voltage is no alarm for the first five minutes.</li>
+</ul>
+<h3>What is said at the top</h3>
+<p>A <a href="#says">bar under the top bar</a> for each device that needs a look, and only while it does; a tap on it opens the device's tile: a fence in standby, a voltage under the alarm's limit, a fault the device itself names (its battery, its grounding, a sudden change of load), a device that is silent. If you want to be told also when the app is shut, switch on the <a href="#notify">notifications</a>; the alarms of the Fence Manager app come as before.</p>
+<h3>How fresh</h3>
+<p>The fences are read when you open the page with values older than two minutes, with ↻ or a pull, every five minutes while the page stays open, and twice more after a change. By itself the service reads them only for the <a href="#notify">notifications</a>, once an hour, while a device wants those. The chart's hours are fetched once an hour. The notes on the <a href="#log">Log and settings</a> page count the day's requests: what Fence Manager allows is not known.</p>
+</section>
+
+<section id="sure">
+<h2>Did the change really get there?</h2>
+<p>Legrand taking a change is not the thermostat making it: a thermostat can be off the network for a while, which is also why BTicino's own app sometimes fails to connect. So no change is taken on trust.</p>
+<h3>What the service does, every time</h3>
+<ol>
+<li>It sends the change and <b>looks at the thermostat</b> after 3, 7 and 15 seconds, stopping at the first look that confirms it.</li>
+<li>A look confirms the change only if two things hold: the reading shows what was asked, <b>and the thermostat itself has reported since the change was sent</b>. Every reading carries the thermostat's own time stamp; on the first real changes it moved to two or three seconds after the change. Legrand keeps the last report of a thermostat it cannot reach, so the values alone would prove nothing.</li>
+<li>If the change is still not confirmed, it is <b>sent once more</b> and looked at after 5 and 15 seconds.</li>
+</ol>
+<h3>What you see</h3>
+<ul>
+<li><span class="dot good"></span> <b>"Confirmed: Livingroom shows it."</b> at the bottom of the screen: the thermostat itself reported the new setting. The room on the page shows it too, and the change has a green dot in Log.</li>
+<li><span class="dot warn"></span> <b>"Not confirmed"</b>, and an amber line under the room: Legrand took the change twice and the thermostat still showed the old setting. <b>The app then reads the thermostats again by itself</b>, one minute later and three minutes after that, as long as it stays open, and tells you "Confirmed: the thermostat now shows the change" or "Still not confirmed". In the second case the thermostat is most likely off the network: send the change again when it is back (BTicino's app will have the same trouble meanwhile).</li>
+<li><span class="dot bad"></span> <b>"…was not done"</b> with the reason, in red under the room: Legrand refused the change and nothing was sent to the thermostat. Your choice stays on the page so that you can send it again.</li>
+</ul>
+<p>For Away the same holds for each of the two rooms, and there is one more sign: the Away button only lights when the readings show both rooms held at the away temperature. A lit button is a confirmed away.</p>
+<p>The lines under a room go away by themselves after half an hour, or as soon as the room shows the change.</p>
+<h3>In the mountain house</h3>
+<p>There the service sends the change and asks the thermostat again on the same connection, after one, two and four seconds, until its answer shows the new temperature (it took a second and a half when it was tried). The outcome is on the screen with the answer:</p>
+<ul>
+<li><span class="dot good"></span> <b>"Confirmed: Livingroom shows it."</b> The thermostat, asked again after the change, shows the new temperature. Green dot in Log.</li>
+<li><span class="dot warn"></span> <b>"Not confirmed"</b>, and an amber line under the tile: the change was sent, and the thermostat did not show it. The app reads it again by itself after one minute and after three more, while it is open, and says "Confirmed: the thermostat now shows the change" or "Still not confirmed". It is not sent a second time by itself.</li>
+<li><span class="dot bad"></span> <b>"…was not done"</b> with the reason: nothing was sent, for example because the thermostat is not on Manual or does not answer.</li>
+</ul>
+<p class="note"><b>What "Confirmed" rests on there.</b> The Vimar thermostat gives no time stamp of its own report, as the BTicino ones do. Until version 3.1.0 the app therefore said "Vimar shows it". On 29 December 2026 you sent changes from the app, saw the flame go on with them (that is the thermostat's own output), and saw Vimar's own app mirror each change: so what comes back is the thermostat's own answer. One case has not been tried: a change while the thermostat is off the network. What is expected then is that Vimar closes the connection, so that nothing is sent and the app says "was not done".</p>
+</section>
+
+<section id="boost">
+<h2>Boost</h2>
+<p>Each tile has a small round button at the right of the room's name: a play mark inside a ring of three arcs. It is Boost <b>for that room</b>: it heats without looking at the temperature, then the room goes back to what it was doing. Each arc stands for half an hour. The button works on a shut tile too.</p>
+<ul>
+<li>Tap it, choose <b>30, 60 or 90 minutes</b> (one, two or three arcs light up in the box), check the line that names the room and the time it ends, then <b>Send</b>. The length used last is remembered.</li>
+<li>While a room is on boost its button is lit and the arcs that still count are drawn strong: three with more than an hour to go, two with more than half an hour, one for the last half hour. The tile says "Boost until …".</li>
+<li>Tap the lit button and choose <b>Stop boost</b> to end it early: the room goes back to its program.</li>
+</ul>
+</section>
+
+<section id="away">
+<h2>Away and Back home</h2>
+<p>The button with the house and the arrow, at the top right beside ↻, is for when nobody is home. It holds <b>Livingroom and Master Bedroom</b> at a lower temperature until you are back. <b>The Bathroom is never part of it</b>: it always stays on its own program, and Away and Back home send nothing to it.</p>
+<p>There are two settings, with the temperatures and warm-up times you gave for the heat pump and the floor heating:</p>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Temperature</th><th>Warm-up</th><th>"Home again" starts at</th></tr>
+<tr><td>Weekend</td><td>17.5 °C</td><td>12 hours</td><td>two days from now, on the hour</td></tr>
+<tr><td>Over a week</td><td>16.5 °C</td><td>18 hours</td><td>eight days from now, on the hour</td></tr>
+</table></div>
+<p>Tap the button, choose the setting and set <b>Home again</b> to the day and time you expect to walk in. You do not have to allow for the warm-up yourself: the app works out when the rooms must go back to their programs and shows it before you send.</p>
+<h3>How the app works out the return</h3>
+<ol>
+<li>It takes the warm-up of the setting off the time you are home: 12 hours for Weekend, 18 for Over a week.</li>
+<li><b>A warm-up never starts at night</b>, because the house warms slower in the cold of the night. If the start would fall outside the day (07:00 to 22:00, the hours you gave), it is brought forward to the last 22:00 before it. It is never moved later: the house would still be cold when you arrive.</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Home again</th><th>Plain sum</th><th>The rooms go back to their programs</th></tr>
+<tr><td>Weekend</td><td>Sunday 20:00</td><td>Sunday 08:00</td><td>Sunday 08:00</td></tr>
+<tr><td>Weekend</td><td>Sunday 18:00</td><td>Sunday 06:00, at night</td><td>Saturday 22:00</td></tr>
+<tr><td>Over a week</td><td>Sunday 12:00</td><td>Saturday 18:00</td><td>Saturday 18:00</td></tr>
+<tr><td>Over a week</td><td>Sunday 20:00</td><td>Sunday 02:00, at night</td><td>Saturday 22:00</td></tr>
+</table></div>
+<p>The line in the box, for example "Livingroom and Master Bedroom: Weekend, 17.5° until Sat 2 Jan 22:00", is exactly what is sent; the note under it says how it was worked out. If you would be home so soon that the rooms would have to go back before now, the box says "Too soon for an away" and Send stays off: there is nothing to gain.</p>
+<p>Tick <b>No end</b> to stay away until you change it. Nothing is worked out then: tap Back home now about 12 or 18 hours before you are home, by day.</p>
+<p class="note">The warm-up times and the hours of the day are settings, like the temperatures (<code>settings.json</code> in the <code>thermostat</code> repository). They are your figures, not measured by the app. If the house turns out to need more or less, ask Claude to change them.</p>
+<h3>The boiler's holiday program with the away</h3>
+<ul>
+<li>When the service reaches the <a href="#boiler">boiler</a>, the Away box has a tick, <b>"Boiler on holiday too"</b>. It is on unless you took it out the last time; the app remembers.</li>
+<li>With the tick, Send also sets the boiler's holiday program from today until <b>the day you are home again</b> (the day of "Home again", not the earlier time at which the rooms go back to their programs). The box says so before you send: "Boiler: holiday program until Wed 6 Jan".</li>
+<li>The program needs a last day after today. With <b>No end</b>, or when you are home again today, the tick is off and the box says that the boiler is left as it is.</li>
+<li>The boiler is asked only after the rooms have taken the away. Its outcome is said after the rooms' ("… Boiler: Viessmann shows it.") and has its own line in the log.</li>
+<li><b>Back home now</b> has the same kind of tick, "Cancel the boiler's holiday program too". When the away ends by itself, the boiler's program ends by itself as well, on its last day; the service sends nothing to the boiler then.</li>
+</ul>
+<h3>Coming back</h3>
+<ul>
+<li><b>By itself, at the time worked out.</b> That end time is given to each thermostat together with the temperature, as BTicino's exit mode does, and the thermostat is expected to go back to its program at that moment. This has not yet been seen on a thermostat's own report, so the app does not rely on it.</li>
+<li><b>Made sure by the service, at its time.</b> Ten minutes after the end the service reads the thermostats, whether or not the app is open. Each of the two rooms must itself have reported that it is back on its program. A room that is still held at the away temperature, or that has not reported since the end, is sent to its program; the command is confirmed like any change and listed in Log as "away ended". If a room cannot be confirmed, this is tried again every quarter of an hour until both are back. A room you set by hand in the meantime is left alone.</li>
+<li><b>Earlier, by you.</b> While Away is on the button is lit and the tiles of the two rooms say "Away until …"; tap the button and choose <b>Back home now</b>. The two rooms then go back to their program, whatever they were set to before the away.</li>
+</ul>
+<p class="note">Until version 1.5.1 this was done only at a reading, so at the latest the next morning. Now it has its own alarm, set for the end of the away.</p>
+<p>Away is not a setting of the thermostats themselves: it is each room on Manual at the away temperature with an end time. So the button is also lit when exit mode was switched on in BTicino's app (which uses its own temperatures and includes the Bathroom); Back home now then brings Livingroom and Master Bedroom back, and the Bathroom comes back by itself when exit mode's time is up, or from BTicino's app.</p>
+<p class="note">The two temperatures and the names are kept with the app's settings (<code>settings.json</code> in the <code>thermostat</code> repository), not in the app itself. To change them, ask Claude.</p>
+</section>
+
+<section id="calc">
+<h2>The calculated return from an away</h2>
+<p>Behind the gear, the first tile is <b>"Coming back from an away"</b>. It says how many hours the house would need to be warm again, worked out from the weather station and from the returns so far, and sets that beside your own 12 and 18 hours. <b>It is shown and nothing more.</b> The app goes on using your hours exactly as described under <a href="#away">Away</a>; nothing in this tile changes when the rooms are sent back, and it has nothing to press.</p>
+<h3>What it shows</h3>
+<ul>
+<li><b>While an away is on</b>: when you are home again; when the rooms are planned to go back to their programs and how many hours before that is; how far the Livingroom has to climb (the larger of two figures: from the away temperature to the usual one, or from where the room is now to its usual level); and <b>"Calculated: 16 h likely, 19 h to be safe"</b>, with the outside temperature it was worked out for.</li>
+<li><b>The verdict</b> under it: "By this, the planned 24 h are enough.", or, in amber, "…are too short", with the time at which the app <i>would</i> send the rooms back if it acted on the calculation, and the reminder that it does not. That time is never later than your own hours give, and never a start at night (the same rule as for <a href="#away">Away</a>).</li>
+<li><b>"If the rooms were sent back now"</b>: for each away setting, the climb, the likely and the safe hours at the outside temperature of the moment, and your own figure beside them.</li>
+<li><b>"Returns so far"</b>: each return the calculation knows of: the climb, the temperature outside, how long it took, and what the line says for it. Returns in grey only made the starting line; the one in black is counted.</li>
+<li><b>After a return</b>, once the Livingroom is back at its usual level, a line says what the return really took, read from the weather station's own hourly record, beside what the line had said. While that is still under way the tile says that the return is being followed.</li>
+</ul>
+<h3>What it rests on, and how far to trust it</h3>
+<ul>
+<li><b>One return on the heat pump</b> (27 December 2026: 3.0° in 14 hours at 3.9° outside), and a starting line taken from three returns of last winter, <b>when the gas boiler heated the house</b>. One case is not a finding: the figures will move with each return that is added.</li>
+<li><b>The line</b> is how many degrees an hour the Livingroom gains, falling with the cold outside; the tile prints it. "Likely" is the line itself; "to be safe" allows for a slower climb. The climb is counted to 0.3° below the room's usual level, on the weather station's module in the Livingroom, which reads about 0.6° more than the thermostat there.</li>
+<li><b>The outside temperature</b> is taken as it is now, for the whole climb. With the forecast (see <a href="#weather">Weather</a>; switched off until you say yes) it would be the forecast for the hours of the climb.</li>
+<li>If the weather station cannot be read, or the module in the Livingroom or the one outside has no fresh value, the tile says so and works out nothing for the away.</li>
+</ul>
+<p class="note">The returns, the usual level and the words about what it rests on are settings (<code>settings.json</code> in the <code>thermostat</code> repository). After the next return they are to be looked at together with you before anything is changed.</p>
+</section>
+
+<section id="notify">
+<h2>Notifications</h2>
+<p>The service can tell you on the iPhone, and through it on the Apple Watch, when something is wrong while nobody is looking. They are off until you switch them on: open the app <b>from the Home Screen</b>, tap the gear, and tick <b>On this device</b>. The iPhone asks whether it may; then the kinds appear, all ticked. Each device is switched on by itself; the kinds hold for all devices.</p>
+<div class="scroll"><table>
+<tr><th>Kind</th><th>You are told when</th></tr>
+<tr><td><b>A fence</b></td><td>its voltage is under its alarm's limit (the one set in Fence Manager); a device has not reported for so long that its tile calls it silent; an energiser is in standby and this app did not put it there, or it is switched off at the device itself.</td></tr>
+<tr><td><b>A house too cold</b></td><td>a room at Home or in the mountain house is under 14°. While the mountain house is on <a href="#mountain-away">its own Away</a>, which holds it at 6°, its limit is 5°; it stays at 5° after the Away until the house is warm again, for a day at most. The Bathroom's thermostat does not count, since it stays on its own low setting. Also when no temperature has come from a house for six hours: "cannot be checked".</td></tr>
+<tr><td><b>The boiler</b></td><td>it reports a fault. Which one stands on its display and in ViCare.</td></tr>
+<tr><td><b>A low battery</b></td><td>a module of the weather station or the fence sensor has less than 20 % left; an energiser's battery is under 12 V; or a fence's device itself says that its battery is low. A module that no longer answers counts with the level of its last report. The thermostats and the boiler tell nothing about a battery.</td></tr>
+<tr><td><b>Gas or electricity</b></td><td>the heat pump's COP over 24 hours is under the <a href="#gas">limit for gas</a>; and when it is over it again, or warm enough to switch back. This kind appears once the pump is connected.</td></tr>
+</table></div>
+<h3>How it looks, and when it tells</h3>
+<ul>
+<li><b>Once an hour</b>, two minutes past. The mountain house every third hour, since its thermostat is on a mobile SIM; every hour while something is wrong there.</li>
+<li><b>Twice before telling.</b> What looks wrong is looked at again ten minutes later, and only then does the message go out. One odd reading tells you nothing. So a message comes between ten minutes and a good hour after it began, and for the mountain house up to a little over three hours.</li>
+<li><b>One message when it begins, one when it is over</b>, and none in between. Over means a little better than the limit (0.3 kV, half a degree, 5 % or 0.3 V of a battery), so that a value that hovers around it does not send one message after the other.</li>
+<li><b>At night</b>, from 22:00 to 7:00, only "too cold" comes at once. The rest waits for 7:00. What began and ended in the night is one message in the morning.</li>
+<li>A tap on a message opens the page it is about.</li>
+</ul>
+<h3>Where the temperatures come from</h3>
+<p>At Home from the weather station, which has a module in most rooms, and from the thermostats' last reading when it is less than two hours old. Only when the station gives nothing are the thermostats read for this. A module without a battery or without contact is left out.</p>
+<h3>What it cannot tell</h3>
+<ul>
+<li>That Fence Manager or Viessmann's service does not answer: nothing is known then, and nothing is said.</li>
+<li>That the service itself has stopped. The app says so at the top of the houses' pages when it has not looked for more than three hours ("Notifications · the service has not looked since …"). It also says when a device has been let go of ("Notifications · have stopped on this device").</li>
+<li>That a module of the weather station has stopped answering with a battery that was not low before. Its tile shows it.</li>
+<li>Anything about the roof windows, the energy meter or the weather.</li>
+</ul>
+<p>It is a help, not an alarm system: a message can come late or not at all, for example when the iPhone has no connection.</p>
+<h3>Send a test</h3>
+<p>The button under the ticks sends one message about 12 seconds after the tap, time to lock the phone. A line at the bottom of the page then says whether the device's push service took it.</p>
+</section>
+
+<section id="log">
+<h2>Log and settings</h2>
+<p>Behind the gear in the top bar, under the <a href="#calc">calculated return</a>. The last 40 changes sent from this app, newest first: when, which room, what. Each has a dot for how it ended: <span class="dot good"></span> green, the thermostat showed the change when it was read back (with a note if that took a second reading or a second try); <span class="dot warn"></span> amber, sent twice and not confirmed; <span class="dot bad"></span> red, not done, with the reason. Away and Back home give one line for each of the two rooms; a return that the app sent by itself after an away says "away ended".</p>
+<p>A change at the <a href="#boiler">boiler</a> that Viessmann's service shows has a <b>ring</b> in place of the green dot: shown by the maker's service, the boiler itself not seen. A command for the <a href="#windows">roof windows</a> that their hub took will have the same ring: the windows report nothing back. A change at a <a href="#fences">fence</a> has the green dot when the energiser itself reported it. Amber and red mean there what they mean for a room.</p>
+<p>A change in the mountain house carries the house's name, "Livingroom (Mountain)", since both houses have a Livingroom. Its dots mean the same: green when the thermostat showed the change (see <a href="#sure">Confirmed?</a>), amber when it did not, red when nothing was sent. Legrand's requests are counted under the list for Home only; the mountain house has a line of its own.</p>
+<p>Changes made in BTicino's or Vimar's own app or on the wall are not in the list: the app only knows what it sent itself.</p>
+<h3>The notes under the list</h3>
+<p>A few lines that are always true, and so do not stand on the pages themselves (since 5.0.0): how many requests went to each service today (since 8.2.0 for all of them: the thermostats at Home, the mountain house, the <a href="#weather">weather station</a>, the <a href="#boiler">boiler</a>, the <a href="#energy">energy meter</a> and the <a href="#fences">fences</a>), with the limit where it is known; for the <a href="#windows">roof windows</a>, that the buttons wait for the test at home, and when their list was last read at the hub; for the <a href="#heatpump">heat pump</a>, that it is not connected yet, with the button that hides its example or shows it, and later that Quiet waits for a test, how its electricity and its COP are worked out, that the prices behind the limit for gas have run out, and how many values were fetched today; for the <a href="#notify">notifications</a>, when the service looked last.</p>
+</section>
+
+<section id="limits">
+<h2>Limits worth knowing</h2>
+<ul>
+<li><b>A second or two, not instant.</b> A reading or a change goes phone › the service › Legrand › thermostat and back; Legrand itself takes about two seconds an answer. The confirmation of a change comes a few seconds after it, and up to half a minute when it has to be tried twice.</li>
+<li><b>500 requests a day.</b> Legrand allows that many for your account, mistakes included. A reading uses one for each room (three), a change to one room two (up to seven when it has to be looked at again and sent again), Away or Back home four (up to fourteen). Log shows the count for the day as a guide. The day of every count is the UTC day: it begins at 1:00 at night in winter, 2:00 in summer. If the allowance runs out, nothing can be read or sent until the next day; BTicino's app is not affected.</li>
+<li><b>Cloudflare's free plan</b> is enough many times over: it allows 100,000 requests a day, and the app makes a few dozen.</li>
+<li><b>7 to 30 °C</b>, in half degrees, is what the app sends. The thermostats themselves go higher.</li>
+<li><b>Heating only.</b> The app sends changes for the function the thermostat is in. Cooling has not been tried.</li>
+<li><b>Programs</b> are chosen here but made and edited in BTicino's app.</li>
+<li><b>The mountain house</b>: the temperature only, 7 to 30 °C in half degrees, and its own Away at 6.0 °C, both only while the thermostat is on Manual; no end time, no Boost, no Off, no program. It does not count against Legrand's 500 requests; Log counts the connections to its thermostat, those that Vimar refused included. The way in is not an official one of Vimar's (see <a href="#houses">Two houses</a>).</li>
+<li><b>The boiler.</b> Viessmann's allowance for an owner's own application is 1,450 requests in 24 hours, as its developer pages said on 2 January 2027; the 24 hours begin with a first request, not at midnight. A reading is one request, a change up to five. With the notifications on, the service reads the boiler once an hour by itself. Log shows the count for the day. If it is ever used up the page says so, and it starts again within a day.</li>
+<li><b>The roof windows</b> report nothing back: no state, no position, no confirmation beyond "the hub took it". Until the test at home nothing is sent to them at all (see <a href="#windows">Windows</a>).</li>
+<li><b>The energy meter</b> is read, never set. What it shows is as old as the top bar says: the power "now" is the power at that reading. The second step of the supply's limit is an estimate (see <a href="#energy">Energy</a>). smart-me's allowance of requests for your licence is not known.</li>
+<li><b>The fences.</b> The way to them is not an official one: it is the service behind the Fence Manager app and website, and its maker can change it at any time. The battery of one energiser is read as hundredths of a volt; that is read off its figure, not documented. The hours of the chart could be off by one: the maker does not say which hour an entry stands for.</li>
+<li><b>The heat pump's page</b> has never met the real pump (see <a href="#heatpump">Heat pump</a>). The broker's free plan allows 2 million messages a month; most of them are the board's own, so the service asks only for the values the page needs, some twenty of them, and seven of these every five minutes. The limit for gas rests on prices that were typed in once: see <a href="#gas">Gas or electricity</a>.</li>
+<li><b>The weather station</b> is read, never set. Netatmo's allowance (500 requests an hour for a user, by its documentation) is far more than the app uses (Log shows the day's count): a reading is one request, and so is each chart when it is fetched anew. The wind's and the rain's modules, and any other, can show only what Netatmo has kept of them. The calculated return is shown only.</li>
+<li><b>The sign-in to Legrand</b> is kept alive by the service's daily reading. After the yearly renewal of the Legrand application's secret (28 December 2027), or if Legrand withdraws it, someone has to sign in again; the top of the page then says "Legrand asks for a new sign-in", and the steps are in the repository's README.</li>
+</ul>
+</section>
+
+<section id="privacy">
+<h2>Privacy and safety</h2>
+<ul>
+<li>The page is public and holds no readings. What the app shows comes from the service, sealed with a key made from your passphrase (AES-256, the key made with 600,000 rounds of PBKDF2). Nothing with readings in it is published any more, sealed or not. Without the passphrase the page shows nothing and the service answers nothing.</li>
+<li>The app loads nothing from other sites; the typeface and icons are part of it.</li>
+<li><b>Whoever has the passphrase can set the heating</b>, within the limits above: the three rooms at Home and the temperature of the thermostat in the mountain house, 7 to 30 °C, nothing else. Keep it as you would a key to the house. If it may be known to somebody else, or a device with the key remembered is lost, change it: ask Claude, since it is a secret in the repository and is passed to the service when it is deployed; every device then asks for the new one.</li>
+<li>Wrong tries are counted for each network address: after ten in ten minutes that address waits ten minutes. Your own devices are not locked out by somebody else's tries.</li>
+<li>The keys for Legrand are secrets of the service (passed on from GitHub's secrets when it is deployed); the app never sees them. The same holds for the MyVimar e-mail and password of the mountain house: the service uses them to sign in to Vimar's cloud, the app never sees them, and nothing that identifies the thermostat is sent to the app.</li>
+<li>The same holds for the weather station: the keys of your Netatmo application and its sign-in are secrets of the service. Netatmo gives a new sign-in token at each renewal and the old one stops working, so only the service holds it, and it renews strictly one request at a time. The service asks Netatmo for readings and for nothing else. The station's ids and its position are not sent to the app.</li>
+<li><b>The boiler's sign-in.</b> Viessmann's service is signed in to once, when the service behind the app is deployed: that step runs on GitHub with your ViCare e-mail and password, which are secrets of the repository there (<code>VICARE_USER</code>, <code>VICARE_PASS</code>), and hands the service a token it can renew by itself, together with which boiler is yours. The e-mail and the password never reach the service or the app. The password is needed again only if the sign-in has to be made anew.</li>
+<li><b>The roof windows.</b> Their names, their rooms and the sketch of the roof are kept by the service and reach the app sealed, like everything else; the public page holds none of them. <b>The hub's sign-in</b> (the user name and password of your account at the hub's maker) is a secret of the service since 4.4.0, passed on from GitHub's secrets when it is deployed, with your yes of 30 Dec 2026; the app never sees it. The service uses it to read the hub's list of windows when you tap ↻ on the Windows page, and for nothing else: it has no code that sends a command to the hub.</li>
+<li><b>The energy meter.</b> The key for smart-me is a secret of the service since 5.0.0, passed on from GitHub's secrets when it is deployed. You made it with one permission, to read devices, and the service has nothing but requests that read. The meter's id, name and number are not sent to the app. Its figures reach the app sealed, and the copy a device keeps is sealed too; the public page holds none of them.</li>
+<li><b>The fences.</b> Your Fence Manager user name and password are secrets of the service since 6.0.0, passed on from GitHub's secrets when it is deployed. The service can send four things (on, standby, 50 and 100 %) and no other. <b>Whoever has the passphrase can switch the fences</b>, as they can set the heating. The names of the fences and their values reach the app sealed; the public page holds none of them.</li>
+<li><b>The heat pump.</b> Its values pass through a broker of your own account (CloudAMQP, in Frankfurt), from the board and to the service over encrypted connections; the company that runs the broker could read them there. The sign-in to the broker is kept in GitHub's secrets and is given to the service only with your yes; the app never sees it. The service has nothing that could send to the pump. The values reach the app sealed; the public page holds none of them.</li>
+<li><b>The position of the house is sent to nobody.</b> The forecast, which would need it (rounded to about a kilometre, to Open-Meteo), is switched off until you say yes.</li>
+<li><b>The notifications.</b> The service keeps the address that each device's push service gave it (for an iPhone, Apple's), as long as they are on there. A message goes to that address sealed for that one device, so Apple carries it without being able to read it; the service sends to the push services of the known browsers and to nobody else. On the phone it shows on the locked screen like any other message (iPhone Settings › Notifications › Show Previews decides that). Off, Lock this device, or removing the app ends it.</li>
+<li>Nothing is sent to a thermostat unless you press Send. The hourly look for the notifications only reads.</li>
+</ul>
+</section>
+
+<section id="trouble">
+<h2>If something looks wrong</h2>
+<ul>
+<li><b>"That passphrase is not the right one"</b>: check spelling and capital letters. <b>"Too many wrong tries came from this network"</b>: wait ten minutes.</li>
+<li><b>"The saved key is no longer accepted"</b>: the passphrase was changed. Enter the new one.</li>
+<li><b>"Legrand could not be reached"</b> after ↻, also at the top of the page: Legrand did not answer. The last readings stay. Try again in a few minutes.</li>
+<li><b>"Legrand asks for a new sign-in"</b>: the sign-in was lost or withdrawn. Nothing can be read or sent until someone signs in again (the repository's README has the steps); BTicino's app keeps working.</li>
+<li><b>On the Mountain page: "Vimar gave no connection to the thermostat just now"</b>: Vimar's cloud said "try again later" before the thermostat could be asked. The service has then already tried three times within some seconds; while the page stays open it is read again after a minute, and once more after another. Often that is enough: on 2 January 2027 it answered again within two minutes. If it lasts, either Vimar's cloud has trouble or the thermostat does not reach it (the mobile network, or the power in the mountain house); the app cannot tell which. Look in Vimar's View app, which goes the same way. The last reading stays, with its age at the top, and the thermostat goes on by itself at the temperature it is set to as long as it has power. After six hours without a temperature a <a href="#notify">notification</a> says so, if they are on.</li>
+<li><b>"gave no answer"</b>: the connection was there, but the thermostat did not answer in time. Tap ↻ again.</li>
+<li><b>"Vimar's cloud could not be reached"</b> or <b>"did not renew the sign-in"</b>: Vimar's side. Try again in a few minutes.</li>
+<li><b>"Vimar did not accept the MyVimar e-mail and password"</b>: the password was changed, or Vimar changed its sign-in. The service does not try the password again for half an hour. Tell Claude: the password is a secret in the repository (<code>VIMAR_PASS</code>), typed there by you.</li>
+<li><b>"The service does not know the thermostat yet"</b>: after a new thermostat or a new account. Ask Claude to run "Deploy worker" with "Ask Vimar which thermostats the account has".</li>
+<li><b>− and + are off on the Mountain page</b>, or the Away box there says "is not on Manual": the thermostat is in another mode. Put it on Manual in Vimar's View app.</li>
+<li><b>On the Boiler page: "Viessmann could not be reached"</b> or <b>"Viessmann answered HTTP …"</b>: Viessmann's side, or the boiler's gateway is off line. The last values stay with their age; try again in a few minutes. ViCare will show the same.</li>
+<li><b>"Viessmann refused the sign-in"</b> or <b>"no longer accepts the sign-in"</b>: the token has run out (Viessmann's documentation is said to give it 180 days) or was taken back. Tell Claude, or run "Deploy worker" on GitHub by hand with "Sign in to Viessmann again" ticked. The thermostats are not affected.</li>
+<li><b>"Viessmann's allowance of requests for today is used up"</b>: wait; it starts again within 24 hours.</li>
+<li><b>On the Weather page: "Netatmo did not renew the sign-in"</b> or <b>"Netatmo refused the sign-in"</b>: the service cannot sign in to Netatmo. The thermostats are not affected. Tell Claude: the keys of the Netatmo application or its token have to be entered anew in the repository's secrets (<code>NETATMO_CLIENT_ID</code>, <code>NETATMO_CLIENT_SECRET</code>, <code>NETATMO_REFRESH_TOKEN</code>), and the service deployed again.</li>
+<li><b>"Netatmo could not be reached"</b> or <b>"Netatmo answered HTTP …"</b>: Netatmo's side. The last values stay on the page with their age; try again in a few minutes.</li>
+<li><b>A tile on the Weather page says "No answer"</b>: that module is not reaching the station. Look at its batteries; Netatmo's own app will show the same.</li>
+<li><b>On the Energy page: "The energy meter's service did not accept the key"</b>: the key was deleted or changed at smart-me. Make a new one there (API, then Api Keys, permission to read devices only), put it into the repository's secret <code>SMARTME_API_KEY</code> on GitHub, and tell Claude to deploy.</li>
+<li><b>"…says that too many requests were made"</b>, or <b>"Some of the earlier readings could not be fetched"</b>: smart-me refused some requests. The power now is still shown; the bars it could not get are missing and are asked for again at the next reading. Wait a while before the next ↻.</li>
+<li><b>On the Fences page: "Fence Manager did not sign in"</b>: the password was changed there. Put the new one into the repository's secret <code>FENCE_PASS</code> on GitHub, and tell Claude to deploy. The old one is not tried again for some hours, so that the account is not locked.</li>
+<li><b>"Not sent: … does not report"</b>: the energiser is out of reach of its gateway. Nothing can be switched from afar until it reports again; at the energiser itself it can.</li>
+<li><b>The Fence Manager app on your phone asks for the password again</b>: it is not known whether the service's sign-in can sign the phone out. If you see it, tell Claude.</li>
+<li><b>On the Heat pump page: "not connected, last seen …"</b>: the board at the pump is out of reach of your WiFi, or without power. It should come back by itself. <b>"does not answer its board"</b>: look at the plug between the board and the pump. <b>"The heat pump's broker did not accept the sign-in"</b>: the broker's user or password was changed; the secrets <code>MQTT_USER</code> and <code>MQTT_PASS</code> on GitHub have to follow.</li>
+<li><b>"Meter · has not reported since …"</b>: the meter is not reaching smart-me (its WiFi, or the power). smart-me's own app will show the same.</li>
+<li><b>"The thermostats' service answered …"</b> or <b>"No connection to the thermostats' service"</b>: the service at Cloudflare could not be reached or had a fault. The readings on the page stay; try again in a moment.</li>
+<li><b>"Readings … old"</b> at the top: nothing has been read for more than 30 hours, so the daily reading did not work either. Tap ↻; what it says tells why.</li>
+<li><b>A room "has not reported since …"</b>: that thermostat is not reaching Legrand (WiFi or power in the house). BTicino's app will show the same.</li>
+<li><b>"The clock of this device is more than a minute and a half off"</b>: the service takes only requests made just now. Set the date and time to automatic.</li>
+<li><b>"This browser cannot open the encrypted data"</b>: update the browser (Safari 16.4 or later, or a current Chrome).</li>
+<li><b>The Away button is lit, but you did not set it</b>: Livingroom and Master Bedroom are both on Manual at an away temperature, for example because exit mode is on in BTicino's app.</li>
+</ul>
+</section>
+
+<section id="versions">
+<h2>Version history</h2>
+<div class="scroll"><table>
+<tr><th>Version</th><th>Date</th><th>Kind</th><th>Changes</th></tr>
+<tr><td>8.2.0</td><td>2 Jan 2027</td><td>Feature</td><td><a href="#limits">Log and settings</a>: the requests to the services of the mountain house, the weather station and the boiler are counted too, beside those of the thermostats, the energy meter and the fences, with the limit of each where it is known. The counts are brought up to date when the page is opened.</td></tr>
+<tr><td>8.1.1</td><td>2 Jan 2027</td><td>Fix</td><td><a href="#houses">Mountain</a>: when Vimar gives no connection, the service tries twice more at once, and the page once more by itself after a minute and again after another. The message is plain and no longer guesses that the thermostat is off line: it was not, a minute later it answered. On every page, a reading that fails is explained once, in the bar at the top, no longer also in a box at the bottom.</td></tr>
+<tr><td>8.1.0</td><td>1 Jan 2027</td><td>Feature</td><td><a href="#windows">Windows</a>: the roof is drawn as you sketched it, north at the top: the ridge, the walls, the rooms with their names, and every window where it really is. A window that is not in the sketch stands under the roof with its name.</td></tr>
+<tr><td>8.0.1</td><td>1 Jan 2027</td><td>Fix</td><td><a href="#now">Rooms:</a> − and + are in the opened tile only. Every shut tile has the same size, in both houses, whether or not it has a line to show.</td></tr>
+<tr><td>8.0.0</td><td>1 Jan 2027</td><td>Major</td><td>Every page drawn anew, in the manner of the heat pump's. <a href="#now">Rooms</a> and the <a href="#houses">mountain house</a>: a dial for the temperature with a handle where it is set. <a href="#weather">Weather</a>: one picture for outside, with a windsock and the rain, and the rooms two by two. <a href="#boiler">Boiler</a>: the burner, the tank filled to its temperature, the floor. <a href="#windows">Windows</a>: the whole roof from above, with one set of buttons for a window, a room or all. <a href="#energy">Energy</a>: from the grid through the meter to the house. <a href="#fences">Fences</a>: the energiser and its fence, lit while it is on. A module's battery shows in the opened tile, and on the shut one only when it is low.</td></tr>
+<tr><td>7.3.1</td><td>1 Jan 2027</td><td>Fix</td><td><a href="#gas">Gas or electricity:</a> the limit counts that the pump's own COP reads 10 to 15 % too high, so it is 2.4 where the prices alone give 2.1. A low COP in mild weather is said to be the pump's matter. The electric heater is not said while the pump defrosts. The limit in the chart is a thin grey line, named beside the title.</td></tr>
+<tr><td>7.3.0</td><td>1 Jan 2027</td><td>Feature</td><td><a href="#gas">Heat pump: gas or electricity.</a> A bar says when gas is cheaper, judged on the COP of the last 24 hours against a limit worked out from the energy prices, and when it is worth switching back; also as a kind of notification. <a href="#hp-past">The chart</a> shows the COP too, with that limit as a line, and everything by days, weeks or months; its two switches stand under it. The example has nine states. All of it waits for the pump to be connected.</td></tr>
+<tr><td>7.2.0</td><td>1 Jan 2027</td><td>Feature</td><td><a href="#heatpump">Heat pump</a>, drawn anew: where the energy goes, electricity in and heat or cold in the house, in kW. Cooling is covered: a snowflake, the colours of the pipes turned round, EER in place of COP. Quiet is one button with a box of its own. New: the electric heater, the flow of the water, and the last seven days as electricity or as hours. The heating curve is gone. The page is still an example until the pump is connected.</td></tr>
+<tr><td>7.1.1</td><td>1 Jan 2027</td><td>Fix</td><td>The <a href="#says">bars under the top bar</a> use their width: a longer message goes on beside the name, not under it, so the bar is lower. On the Heat pump page the message about a board that is not connected is shorter.</td></tr>
+<tr><td>7.1.0</td><td>1 Jan 2027</td><td>Feature</td><td><a href="#example">Heat pump: an example to try.</a> The page is in the bar before the pump is connected, with made-up values and marked as an example. ↻ shows the next state. It can be hidden behind the gear, and gives way to the real values by itself.</td></tr>
+<tr><td>7.0.0</td><td>1 Jan 2027</td><td>Major</td><td>New page: <a href="#heatpump">Heat pump</a>, with a fan as its sign. A drawing of the pump and the house with the temperatures of the water there and back, the power in, the heat out and the COP; the heating curve and the quiet mode, shown but not yet in use; and how many hours it ran on each of the last seven days. Built before the pump is connected: the page appears in the bar once the first values are there. And <a href="#says">what needs a look</a> now stands in a faded bar in the middle under the top bar, on every page, as in Solar Sentinel; a tap on a room's or a fence's name there opens its tile.</td></tr>
+<tr><td>6.6.0</td><td>31 Dec 2026</td><td>Feature</td><td><a href="#notify">Notifications</a>: a fourth kind, <b>a low battery</b>, of the weather station's modules and of the fences' devices. And the mountain house counts as too cold under 14°, as Home does; it was 5°. While it is on its own Away (6°), and until it is warm again after it, the limit is 5° as before.</td></tr>
+<tr><td>6.5.0</td><td>31 Dec 2026</td><td>Feature</td><td><a href="#notify">Notifications</a>: the service looks once an hour, and tells you when something is wrong with a fence, when a house is too cold, or when the boiler reports a fault, and when it is over. Off until you switch them on behind the gear, on each device. The test message has moved into the same tile. For this the service now reads the fences, the weather station, the boiler and, every third hour, the mountain house by itself, only while a device wants notifications.</td></tr>
+<tr><td>6.4.0</td><td>31 Dec 2026</td><td>Feature</td><td>Behind the gear, under the log: <b>Test a notification</b>. One tap asks the device for its leave, then you have about 12 seconds to lock it; the service sends one message, with no content but the words "Test: notifications reach this device." It works from the Home Screen app. The service keeps the device's address only until the message has gone out. Nothing is sent by itself.</td></tr>
+<tr><td>6.3.0</td><td>31 Dec 2026</td><td>Feature</td><td><a href="#swipe">Swipe sideways</a> to go to the next page of the bar, or back to the one before. A page can now also be left while it is being read; the page you go to is read after it.</td></tr>
+<tr><td>6.2.2</td><td>31 Dec 2026</td><td>Fix</td><td>A new sign for the settings: two cogs in place of one with thin spokes. The option bars (Program, Manual, Off; How long; the ones in the Away and Boost boxes) are slimmer and no wider than their words need.</td></tr>
+<tr><td>6.2.1</td><td>31 Dec 2026</td><td>Fix</td><td>Energy and Fences: the charts have their values at the left (kWh and kV), like all the others.</td></tr>
+<tr><td>6.2.0</td><td>31 Dec 2026</td><td>Feature</td><td>Energy: the tile Today is now "Day - Today", and <a href="#energy-day">a tap on a day in Last 7 days</a> shows that day's hours there. The power is as large as a room's temperature. Fences: on a tablet or a computer all tiles have the same size. The names in the tiles stand at the same height on every page.</td></tr>
+<tr><td>6.1.1</td><td>31 Dec 2026</td><td>Fix</td><td>Charts: when Netatmo has a short hiccup, it is asked once more before a tile says so, and again after a minute and a half; and a year's scale stays closer to its values.</td></tr>
+<tr><td>6.1.0</td><td>31 Dec 2026</td><td>Feature</td><td><a href="#charts">Charts on the Weather page</a>: a tap on a tile opens it and shows what was measured: temperature, CO₂ or humidity for a room, temperature or humidity outside, the wind, the rain, over 24 hours, 7 days or a year. A finger on the chart says the hour, the day or the month and its value. The mountain thermostat's tile has the same chart for <a href="#mountain-heating">how long the heating was on</a>, also over 30 days.</td></tr>
+<tr><td>6.0.2</td><td>31 Dec 2026</td><td>Fix</td><td>Fences: the chart's two lines are thinner, the highest voltage is orange, and neither line covers the other any more.</td></tr>
+<tr><td>6.0.1</td><td>30 Dec 2026</td><td>Fix</td><td>Fences: the two bars of an open tile, the fence and its power, are smaller and stand on one line.</td></tr>
+<tr><td>6.0.0</td><td>30 Dec 2026</td><td>Major</td><td>The electric fences are in the app: a new page, <a href="#fences">Fences</a>, the seventh entry in the bar. A tile for each energiser and each sensor, in the form of a room's tile: the voltage and whether the fence is on; a tap opens the lowest and highest voltage of each hour of the last seven days, On or Standby, 50 or 100 % power, the alarm's limit, the battery and the signal. Nothing is sent before Send, a change is confirmed only by the energiser's own report, and the full "off" cannot be sent at all. Away does not touch the fences. The bar at the bottom has a sign for each page, and the word of the page that is open.</td></tr>
+<tr><td>5.1.0</td><td>30 Dec 2026</td><td>Feature</td><td><a href="#energy">Energy</a>: a finger on a bar shows its value. Put a finger on a bar of Today or of Last 7 days, or slide it across the bars: the bar under the finger stays strong, the others turn paler, and a small box over the bar says its hour or day and its figure. It stays for a moment after the finger lifts. With a mouse the same shows while the pointer is over the bars. The message at the bottom of the screen that a tap gave before is gone.</td></tr>
+<tr><td>5.0.0</td><td>30 Dec 2026</td><td>Feature</td><td>New page: <a href="#energy">Energy</a>, the sixth entry in the bar. It shows what the house's electricity meter reads: the power now beside a ring that fills towards the supply's contracted power, with voltage, current and power factor; today with a bar for each hour; the last seven days with a bar for each day; this month, last month and the meter's reading. A tap on a bar says its figure. The meter is read when the page is opened and with ↻; it is only read. <a href="#windows">Windows</a>: the two lines of text on the page have moved to the <a href="#log">Log and settings</a> page, so that the page holds the buttons and nothing else. <a href="#weather">Weather</a>: the module on mains power has a new plug sign. The dials on the Energy and Weather pages are no longer green, amber or red: their arc carries the fade of the page's background.</td></tr>
+<tr><td>4.4.1</td><td>30 Dec 2026</td><td>Fix</td><td><a href="#windows">Windows</a>, on a wide screen: the tiles fill the page's width, four beside each other, and the two large buttons stand in the middle. The page looked pushed to the left.</td></tr>
+<tr><td>4.4.0</td><td>30 Dec 2026</td><td>Feature</td><td><a href="#windows">Windows</a>: the service reads the list of windows at their hub by itself. A tap on ↻ on the Windows page, or a pull, reads it there (a few seconds), so a window renamed or added at the hub shows after one tap; under the last room the page says when the list was read. Nothing is read by itself. For this the service now holds the sign-in for the hub (your yes of 30 Dec). The buttons still send nothing until they have been tried on the real windows.</td></tr>
+<tr><td>4.3.2</td><td>30 Dec 2026</td><td>Fix</td><td><a href="#weather">Weather</a>: every tile has the same size again. A module that does not answer says "No answer" in its dial, where a room says how its air is; the line under such a tile, which made it taller than its neighbours on a wide screen, is gone.</td></tr>
+<tr><td>4.3.1</td><td>30 Dec 2026</td><td>Fix</td><td><a href="#windows">Windows</a>: the windows carry the names they were given at their hub today, each under its room; the one that had no name has its place. Only the list kept by the service changed (read again at the hub at 10:07, at your word); the page is the same.</td></tr>
+<tr><td>4.3.0</td><td>30 Dec 2026</td><td>Feature</td><td>The roof windows have a page: a fifth entry in the bar at the bottom, <a href="#windows">Windows</a>. "Close all" and "Open all" on top, then each room with its windows as small tiles, each with Open, Stop and Close and a small roof window as its sign. The windows report nothing back, so the page shows no state. <b>Until the buttons have been tried on the real windows they send nothing</b>, and say so. In the log a command that the windows' hub took gets a ring. <a href="#boiler">Boiler</a>: the manual now says that a tank well under its set temperature with the burner off is normal on this boiler (seen 30 Dec). For troubleshooting only, the service can be asked how the boiler itself says it is running; the app shows nothing new of it.</td></tr>
+<tr><td>4.2.5</td><td>30 Dec 2026</td><td>Fix</td><td><a href="#weather">Weather</a>: the module that runs on mains power shows a plug where the others show their battery, so every tile has a sign in the same place. The drop in the rain's dial stands in the middle; it stood a little too high.</td></tr>
+<tr><td>4.2.4</td><td>30 Dec 2026</td><td>Fix</td><td><a href="#weather">Weather</a>: no colour on the battery signs at all, a low battery included, and none on the line "No answer since …" under a module that does not answer. The ring for the air keeps its colours.</td></tr>
+<tr><td>4.2.3</td><td>30 Dec 2026</td><td>Fix</td><td><a href="#weather">Weather</a>: the empty battery sign of a module that does not answer has no colour any more; it is grey like the others. Amber is kept for a battery under 20 %.</td></tr>
+<tr><td>4.2.2</td><td>30 Dec 2026</td><td>Fix</td><td>The boiler's tile says "Away until …" for its holiday program, in the words of a room's tile. While the program is set and has not started yet, it adds when it starts.</td></tr>
+<tr><td>4.2.1</td><td>30 Dec 2026</td><td>Fix</td><td>In an iPhone's Home Screen app the bar at the bottom stood at a different height on short pages than on long ones (measured on four screenshots: 62 points between the Boiler page and the Weather page). Every page is now at least as tall as the screen, so the bar keeps its place at the bottom on all of them, and the ground behind the pages is the same everywhere. The extra start of 4.2.0, which did not help, is gone. The passage on the boiler's holiday program now says when it starts, as seen on 30 Dec.</td></tr>
+<tr><td>4.2.0</td><td>30 Dec 2026</td><td>Feature</td><td>The app is now called <b>Home Sentinel</b>, with a new icon: a house with the thermometer in it (the app's own drawing). <a href="#weather">Weather</a>: the outdoor module has a tile like the others, first on the page, with an arrow in its dial for rising, falling or steady; the battery of each module is a small sign beside its name; a module that does not answer keeps the form of its tile, with a dash in place of each value. The bar at the bottom is half see-through, and in an iPhone's Home Screen app it should now keep its place from page to page (it did not; see 4.2.1).</td></tr>
+<tr><td>4.1.0</td><td>30 Dec 2026</td><td>Feature</td><td>The boiler's tile folds as a room's does: shut, it shows the hot water and the burner; a tap opens the rest. The holiday program is now behind the Away button in the top bar of the <a href="#boiler">Boiler</a> page, lit while a program is set: a tap sets one, or cancels the one that is set. The tile says when a program is scheduled or running. The separate tile for the holiday program is gone.</td></tr>
+<tr><td>4.0.1</td><td>30 Dec 2026</td><td>Fix</td><td>On the Boiler page the outside temperature is called "Outside". It was called "Outside, at the boiler", which read as a temperature at the boiler; it is the temperature outside, from the boiler's outdoor sensor.</td></tr>
+<tr><td>4.0.0</td><td>30 Dec 2026</td><td>Major</td><td>The boiler is in the app. A fourth entry in the bar at the bottom, Boiler: what the hot water tank reads, the temperature the hot water is set to with − and + (whole degrees, sent only with Send), whether the burner is on, the heating water and the boiler's own outdoor sensor; and the boiler's holiday program, which can be set until the day you are home again or cancelled. In the Away box of the first house a tick, "Boiler on holiday too", sets that program together with the away, and "Back home now" can cancel it. A change at the boiler is logged as shown by its maker's service, with a ring in the log: nobody has yet stood at the boiler while the app changed something, so it is not called confirmed.</td></tr>
+<tr><td>3.6.0</td><td>29 Dec 2026</td><td>Feature</td><td>Wind and rain have a tile each on the Weather page, after the rooms and in the same form. Wind: a compass with a mark where the wind comes from, the speed, the gusts and the direction in degrees. Rain: the last hour and the last 24 hours. Each with its battery, or "No answer since …" when the module has stopped reporting. The line of text under the outside temperature is gone; "Feels like" stands between pressure and humidity while the wind module answers.</td></tr>
+<tr><td>3.5.0</td><td>29 Dec 2026</td><td>Feature</td><td>On the Weather page the day's highest and lowest temperature stand beside each temperature, outside and in every room tile, small, each with an arrow: up to a line for the highest, down to a line for the lowest. They take the place of "Low / high" in the row under the outside temperature, which keeps pressure and humidity.</td></tr>
+<tr><td>3.4.1</td><td>29 Dec 2026</td><td>Fix</td><td>The service can no longer lose its sign-in to the weather station when two requests reach it at the same moment while that sign-in is being renewed. Found by reading the code again on the evening the sign-in first worked, before it could happen. Nothing changes on the pages.</td></tr>
+<tr><td>3.4.0</td><td>29 Dec 2026</td><td>Feature</td><td>A weather page. The service now reads the weather station at home (it reads only), and the bar at the bottom has a third entry for it: outside the temperature in large figures with pressure, humidity, the day's low and high, wind and rain; under it one tile for each indoor module with its temperature, a ring for the air (CO₂), noise and humidity, the battery, and "no answer" for a module that has stopped reporting. ↻ and the pull read the station. And behind the gear a new tile, "Coming back from an away": how many hours the house would need to be warm again, worked out from the weather station and from earlier returns, beside the hours you gave. It is shown and nothing more: the app does not act on it. Both appear once the service has read the station for the first time.</td></tr>
+<tr><td>3.3.5</td><td>29 Dec 2026</td><td>Fix</td><td>The flame of a room that heats is no longer one plain solid shape: it keeps a small empty flame at its base.</td></tr>
+<tr><td>3.3.4</td><td>29 Dec 2026</td><td>Fix</td><td>Pull down to read: when a second finger touched the screen during a pull, the top bar went on saying "Pull to read" or "Release to read" and ↻ stayed turned, also after both fingers were lifted. The bar now goes back to the time at once and ↻ stands straight; nothing is read.</td></tr>
+<tr><td>3.3.3</td><td>29 Dec 2026</td><td>Fix</td><td>The short messages at the bottom ("Updated.", "Confirmed …") come in a dark box like the bar of the houses, in both looks; in the dark look the box was white. On a phone a message now uses the width of the screen instead of half of it, and a very long one is no longer cut off at the right.</td></tr>
+<tr><td>3.3.2</td><td>29 Dec 2026</td><td>Fix</td><td>Beside the flame a tile now says "heating" while the thermostat calls for heat and "standby" when it does not. It said "heating off", which read as if the heating were switched off. Only a room that is switched off says "off".</td></tr>
+<tr><td>3.3.1</td><td>29 Dec 2026</td><td>Fix</td><td>What is lit is now light teal, the app's own colour, instead of peach: the Away button and a tile's Boost button when on, the Boost sign in its box, and the flame while a room heats.</td></tr>
+<tr><td>3.3.0</td><td>29 Dec 2026</td><td>Feature</td><td>Pull down to read. In the Home Screen app, pull the page down from its top and let go: the thermostats of the house shown are read, as with ↻. While you pull, the top bar says "Pull to read", then "Release to read", and ↻ turns. In a browser the gesture stays the browser's own, which loads the page again.</td></tr>
+<tr><td>3.2.3</td><td>29 Dec 2026</td><td>Fix</td><td>In the iPhone's Home Screen app, a box that dims the page (Away, Boost, the version history, the lock screen) left a lighter bar along the bottom edge, because the dimming cannot reach that strip. While such a box is open the strip now takes the dimmed colour, and its own colour again when the box closes.</td></tr>
+<tr><td>3.2.2</td><td>29 Dec 2026</td><td>Fix</td><td>While <a href="#away">Away</a> is on at Home, the tiles of the rooms it holds now say "Away until …" instead of "Manual until …". And on the iPhone the date field in the Away box ran out of the box on the right, with its date standing too high: the field now keeps to the box and the date stands in its middle.</td></tr>
+<tr><td>3.2.1</td><td>29 Dec 2026</td><td>Fix</td><td>In Safari the browser's own bar was a lighter teal than the top of the page under it. Safari colours its bar with the page's own colour, and since 2.0.3 that was the light teal, chosen for the bottom edge of the iPhone's Home Screen app. Now the page's colour is the dark one in a browser, as in Solar Sentinel, and the light teal only when the page runs as a Home Screen app. This manual likewise.</td></tr>
+<tr><td>3.2.0</td><td>29 Dec 2026</td><td>Feature</td><td>Back from the mountain house's <a href="#mountain-away">Away</a> with one button. The service now keeps the temperature the thermostat had just before the away; a tap on the lit Away button opens the box with "Back to …" and that temperature. It is sent only while the thermostat is still held at 6.0 °C. For an away set with 3.1.1, which kept nothing, the temperature is the last one set from the app before it. Setting another temperature in the tile ends the away as before.</td></tr>
+<tr><td>3.1.1</td><td>29 Dec 2026</td><td>Fix</td><td>The mountain house is now treated as Home. <a href="#mountain-away">Away there</a> asks before it sends: a tap on the button opens a box that says what will be sent, with Send and Cancel (in 3.1.0 one tap sent at once); tapped while the away is on, the box says so and how to end it. And a change there that the thermostat shows is now <a href="#sure">"Confirmed"</a>, with a green dot in Log, instead of "Vimar shows it": you saw the flame follow changes sent from the app, so the readings are the thermostat's own.</td></tr>
+<tr><td>3.1.0</td><td>29 Dec 2026</td><td>Feature</td><td>The mountain house, after its first real use. Its tile now opens and shuts on a tap, as the tiles at Home do, and is called Livingroom. <a href="#mountain-away">An Away button for it</a>, with the same sign as Home's: one tap sets the thermostat to 6.0 °C at once, on Manual and with no end; the button is lit while that holds, and setting another temperature ends it. The time in the top bar is in the middle of the screen again (on the Mountain page it stood to the right, with one button fewer beside it). In Log a change in the mountain house names the house.</td></tr>
+<tr><td>3.0.0</td><td>29 Dec 2026</td><td>Major</td><td><a href="#houses">Two houses in one app.</a> A small bar at the bottom centre of the rooms page chooses between Home and Mountain; the choice is remembered. The mountain house's one thermostat (Vimar 02913) has a page of its own: what it reads now, whether it is heating, and the temperature it is set to, with − and +. There the app sets the temperature and nothing else, and only while the thermostat is on Manual; Away, Boost, Program and Off stay with Home. Each house is read by itself and has its own time in the top bar. A change there is marked "Vimar shows it", not "Confirmed": it has not been seen yet on the thermostat's own display. The service reaches the thermostat through Vimar's cloud, as Vimar's View app does.</td></tr>
+<tr><td>2.0.4</td><td>29 Dec 2026</td><td>Fix</td><td>In Safari's bookmarks, Favourites and tabs the app's picture is now the thermometer alone, without the coloured ground, as Solar Sentinel's is. The icon on a phone's Home Screen keeps its ground. Safari keeps pictures of pages in a store of its own: a bookmark made earlier may show the old one until it is removed and added again.</td></tr>
+<tr><td>2.0.3</td><td>29 Dec 2026</td><td>Fix</td><td>The bottom of the page on the iPhone's Home Screen app, third and different try: the fade now settles into one plain colour along the bottom edge, the colour the iPhone paints the leftover strip with, so the strip cannot be told from the page. The 2.0.2 change, which made the page slide and show a darker edge, is taken out.</td></tr>
+<tr><td>2.0.2</td><td>29 Dec 2026</td><td>Fix</td><td>The darker strip along the bottom of the iPhone's Home Screen app was back when the app was started afresh. Second try: there the page is now made as tall as the screen and the fade is laid under the whole page.</td></tr>
+<tr><td>2.0.1</td><td>29 Dec 2026</td><td>Fix</td><td>A lighter icon: the same thermometer on a light teal ground. On an iPhone the Home Screen keeps the old picture until the app is removed from it and added again (the passphrase is then entered once more there).</td></tr>
+<tr><td>2.0.0</td><td>29 Dec 2026</td><td>Major</td><td>The app now talks to <a href="#service">a small service of its own on Cloudflare</a> instead of starting jobs on GitHub. A reading or a change takes a second or two, and the confirmation by the thermostat follows within seconds. The passphrase is all a device needs: the GitHub token is gone, and devices forget theirs. The return from an <a href="#away">away</a> is made at its exact time, and one reading a day is taken whether or not the app is opened. Nothing with data in it is published any more, sealed or not.</td></tr>
+<tr><td>1.5.1</td><td>29 Dec 2026</td><td>Fix</td><td>Opened from the Home Screen of an iPhone, the page showed a flat, darker strip along the bottom edge: there iOS lays a page out a little shorter than the screen. The fade now reaches past the bottom of the page to cover it.</td></tr>
+<tr><td>1.5.0</td><td>29 Dec 2026</td><td>Feature</td><td>All the thermostats on one page. Each room has its own tile with its name, what it reads now and a larger flame; a tap on the tile opens the rest (the set temperature, Program, Manual, Off). Which tiles are open is remembered, and on a wide screen they are all open side by side. The bar for choosing a room is gone. Boost is a small button in each tile instead of one in the top bar.</td></tr>
+<tr><td>1.4.0</td><td>29 Dec 2026</td><td>Feature</td><td>A cleaner page. The rooms page ends with its tile: the bar with the two sections is gone, and so is everything that stood under the tile. A <a href="#open">gear in the top bar</a> opens the log, with the date of the data, the version history, the manual, the GitHub token and Lock this device under it; the same button, then an arrow, leads back. A new icon for the Home Screen, a thermometer.</td></tr>
+<tr><td>1.3.2</td><td>29 Dec 2026</td><td>Fix</td><td>The line under the set temperature no longer repeats "read 3 min ago": the top bar says it. It comes back only for a room that could not be read with the others. A warm-up after an <a href="#away">away</a> may now start between 07:00 and 22:00 (it was 08:00 to 16:00, Claude's guess). The amber dot for a thermostat that <a href="#fresh">has not reported for a while</a> waits twelve hours instead of an hour and a half, which marked a healthy thermostat after a quiet night.</td></tr>
+<tr><td>1.3.1</td><td>29 Dec 2026</td><td>Fix</td><td>The <a href="#away">return from away</a> is made sure of: at each reading from ten minutes after the end, a room must itself have reported that it is back on its program; one that is still on the away temperature, or that has not reported since the end, is sent there, until it is confirmed. This manual no longer says that a thermostat returns by itself "with or without internet": that has not been seen yet on a thermostat's own report.</td></tr>
+<tr><td>1.3.0</td><td>29 Dec 2026</td><td>Feature</td><td>Quicker, and surer. When a job is done the app takes its result straight from the repository instead of waiting for GitHub's website, so <a href="#fresh">a reading or a change</a> should be on the screen in about half a minute instead of one to two; if that way is closed it waits for the website as before. The three thermostats are read at the same moment. <a href="#sure">A change counts as confirmed</a> only when the thermostat itself has reported since it was sent, not merely because Legrand shows the new values; the looks are at 3, 7 and 15 seconds.</td></tr>
+<tr><td>1.2.1</td><td>29 Dec 2026</td><td>Fix</td><td>After the first real use. The thermostat's built-in program 0 is no longer offered in a room that has a program of your own (Livingroom, Master Bedroom), so <a href="#now">Program</a> has nothing to choose there; the Bathroom, which has only program 0, keeps it as Normal. Times corrected: a reading or a change takes one to two minutes, not "about a minute".</td></tr>
+<tr><td>1.2.0</td><td>28 Dec 2026</td><td>Feature</td><td>Still before going live. <a href="#away">Away</a> asks when you are home again and works out when the rooms go back to their programs: 12 hours earlier for Weekend, 18 for Over a week, and never started at night (brought forward to 16:00 of the day before). <a href="#sure">Every change is confirmed</a>: the thermostat is read back, read again, and the change sent once more if needed; the app says "Confirmed" or "Not confirmed" and looks again by itself; Log has a dot for how each change ended. <a href="#boost">Boost</a> moved from the room's settings to a button in the top bar, with three arcs for 30, 60 and 90 minutes that are drawn strong while they count. A new sign for Away. Filled buttons in the light look are teal instead of near-black.</td></tr>
+<tr><td>1.1.0</td><td>28 Dec 2026</td><td>Feature</td><td>After the first look, before going live. <a href="#now">Now</a>: the temperature the room reads is the large figure, the one it is set to the smaller one between − and +; a flame shows whether it is heating. <a href="#away">Away</a> moved to a button in the top bar (a house with an arrow) and has two settings, Weekend 17.5 °C and Over a week 16.5 °C. It is for Livingroom and Master Bedroom; the Bathroom is never part of it and stays on its own program. When an away ends the rooms go back to their programs by themselves, and the app checks at its next reading that they did. "My program" is shown as Normal. One background in both looks: only the tiles are light or dark.</td></tr>
+<tr><td>1.0.0</td><td>28 Dec 2026</td><td>Feature</td><td>First version, shown as a picture only and never published. One room at a time: what it reads now, the temperature it is set to, and the four settings (Program, Manual with an end time, Boost, Off). Whole house: Away, the same as exit mode in BTicino's app, and Back home. Every change is sent only when you press Send, and listed in Log.</td></tr>
+</table></div>
+</section>
+</main>
+<script>/* the copy kept on the device for use without a connection (sw.js) */if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
